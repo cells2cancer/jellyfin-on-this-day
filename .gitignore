@@ -7,3 +7,5 @@ tests/integration/work/
 shots/
 shots-tool/
 jellyfin.log
+__pycache__/
+*.pyc

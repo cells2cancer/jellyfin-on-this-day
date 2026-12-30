@@ -93,6 +93,47 @@ async function shoot(name, viewport) {
         });
         log.push(`[${name}] ${JSON.stringify(facts)}`);
     }
+    if (name.endsWith('home-desktop')) {
+        // A picture of what is on screen when the home page opens, for the README.
+        try {
+            await page.setViewportSize({ width: 1440, height: 1180 });
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.mouse.move(720, 1170);
+            await page.waitForTimeout(2500);
+            await page.screenshot({ path: `${out}/${name}-view.png` });
+        } catch (error) {
+            log.push(`[${name}] could not take the README picture: ${error.message}`);
+        }
+    }
+
+    if (name === 'home-desktop' && !withKefinTweaks && rowShown) {
+        // The collection, opened by clicking a row's title.
+        try {
+            await page.locator('.onThisDaySection a.sectionTitleTextButton').first().click();
+            await page.waitForFunction(() => location.hash.includes('details'), null, { timeout: 30000 });
+            await page.waitForSelector('.itemDetailPage:not(.hide) .card', { timeout: 60000 });
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.mouse.move(720, 1170);
+            await page.waitForTimeout(6000);
+            await page.screenshot({ path: `${out}/collection.png` });
+            await page.screenshot({ path: `${out}/collection-full.png`, fullPage: true });
+            const collection = await page.evaluate(() => {
+                const detail = document.querySelector('.itemDetailPage:not(.hide)');
+                return {
+                    name: detail.querySelector('.itemName, h1')?.textContent,
+                    overview: detail.querySelector('.overview')?.textContent?.slice(0, 200),
+                    groups: Array.from(detail.querySelectorAll('.verticalSection, .collectionItems')).map(group =>
+                        (group.querySelector('.sectionTitle')?.textContent || '').trim() + ': ' + group.querySelectorAll('.card').length).filter(text => !text.startsWith(':'))
+                };
+            });
+            log.push(`[collection] ${JSON.stringify(collection)}`);
+        } catch (error) {
+            log.push(`[collection] could not open the collection: ${error.message}`);
+            await page.screenshot({ path: `${out}/collection-problem.png` }).catch(() => {});
+        }
+        await page.setViewportSize({ width: 1440, height: 900 });
+    }
+
     if (name === 'home-desktop' && !withKefinTweaks) {
         // The settings page, as an admin sees it in the dashboard.
         try {
