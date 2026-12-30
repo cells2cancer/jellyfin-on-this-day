@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>On This Day</title>
+</head>
+<body>
+    <div id="OnThisDayConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox,emby-select">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="OnThisDayConfigForm">
+                    <h2 class="sectionTitle">On This Day</h2>
+                    <p>Shows what you own that came out on today's date in past years. It reads the dates Jellyfin already has. It never opens, changes or moves your files.</p>
+
+                    <div id="OtdToday" style="margin: 0 0 2em 0; padding: 1em; border: 1px solid rgba(128,128,128,.35); border-radius: .3em;">
+                        <div id="OtdTodaySummary">Loading...</div>
+                        <div id="OtdTodayList" class="fieldDescription" style="margin-top: .6em;"></div>
+                        <p style="margin: 1em 0 0 0;">
+                            <button is="emby-button" type="button" id="OtdRefresh" class="raised"><span>Refresh now</span></button>
+                        </p>
+                    </div>
+
+                    <h3 class="sectionTitle">What to include</h3>
+                    <div class="checkboxContainer">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="IncludeMovies" />
+                            <span>Movies</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="IncludeEpisodes" />
+                            <span>Episodes, on the day each one aired</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="IncludeShows" />
+                            <span>Shows, on the day they first aired</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="IncludeHomeVideos" />
+                            <span>Home videos and other videos</span>
+                        </label>
+                    </div>
+
+                    <h3 class="sectionTitle">Where it shows up</h3>
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="EnableHomeRow" />
+                            <span>A row on the home screen</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">In a web browser, the Jellyfin desktop app, the Jellyfin phone apps, and LG and Samsung TVs. The row is added to the page as it is sent out, so no Jellyfin file is changed. Reload the page after changing this.</div>
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="EnableCollection" />
+                            <span>An "On This Day" collection</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">For Android TV, Fire TV, Roku and Apple TV, which can't show the row. It appears under Collections and is refilled every day. Unticking this removes the collection; your media is not touched.</div>
+                        <div id="OtdGroupingNote" class="fieldDescription checkboxFieldDescription" style="display:none; color: #e8a33d;">Your server is set to group movies or shows into collections (Dashboard, General or Display). With that on, this collection would hide today's titles inside it in your library, so it is not being made. The home row still works.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="Title" label="Name" />
+                        <div class="fieldDescription">Shown above the home row, and used when the collection is first made.</div>
+                    </div>
+                    <div class="selectContainer">
+                        <select is="emby-select" id="NewestFirst" label="Order">
+                            <option value="true">Most recent first (1 year ago, then 2, then 3)</option>
+                            <option value="false">Oldest first</option>
+                        </select>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="MaxRowItems" min="1" max="200" label="Most titles in the home row" />
+                    </div>
+
+                    <h3 class="sectionTitle">Your libraries</h3>
+                    <p class="fieldDescription" style="margin-top: 0;">Movies and shows use their release date. Your own videos use the date in the file name, then the date recorded in the video, then the date in the folder name.</p>
+                    <div id="OtdLibraries"></div>
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="UseFileDateForHomeVideos" />
+                            <span>If one of my own videos has no date at all, use the file's date</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Skipped when more than 20 videos share the same file date, since that usually means they were all copied that day.</div>
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            (function () {
+                const pluginId = 'b7c3f2a4-5d1e-4c8b-9a6f-2e0d7c41a9b5';
+                const page = document.querySelector('#OnThisDayConfigPage');
+                const checkFields = ['IncludeMovies', 'IncludeEpisodes', 'IncludeShows', 'IncludeHomeVideos', 'EnableHomeRow', 'EnableCollection', 'UseFileDateForHomeVideos'];
+                const kindNames = { Movie: 'Movie', Series: 'Show', Episode: 'Episode', Video: 'Video', HomeVideo: 'Home video' };
+
+                function clean(text) {
+                    const div = document.createElement('div');
+                    div.textContent = text == null ? '' : String(text);
+                    return div.innerHTML.replace(/"/g, '&quot;');
+                }
+
+                function showStatus(status) {
+                    const count = status.Count;
+                    page.querySelector('#OtdTodaySummary').innerHTML = '<strong>Today is ' + clean(status.DateLabel) + '.</strong> '
+                        + (count === 0 ? 'Nothing you own came out on this day.'
+                            : count === 1 ? '1 title came out on this day.'
+                                : count + ' titles came out on this day.');
+                    page.querySelector('#OtdTodayList').innerHTML = (status.Titles || []).slice(0, 40).map(function (title) {
+                        return clean(title.Name) + ' (' + clean(kindNames[title.Kind] || title.Kind) + ', ' + title.Year + ', ' + clean(title.Label) + ')';
+                    }).join('<br>') + (count > 40 ? '<br>...and ' + (count - 40) + ' more' : '');
+                    page.querySelector('#OtdGroupingNote').style.display = status.GroupingIntoCollectionsOn ? '' : 'none';
+
+                    page.querySelector('#OtdLibraries').innerHTML = (status.Libraries || []).map(function (library) {
+                        function option(value, text) {
+                            return '<option value="' + value + '"' + (library.Mode === value ? ' selected' : '') + '>' + text + '</option>';
+                        }
+
+                        return '<div class="selectContainer">'
+                            + '<select is="emby-select" class="otdLibrary" data-id="' + clean(library.Id) + '" label="' + clean(library.Name) + '">'
+                            + option('Normal', 'Movies and shows')
+                            + option('HomeVideos', 'My own videos')
+                            + option('Skip', 'Leave this library out')
+                            + '</select></div>';
+                    }).join('');
+                }
+
+                function loadStatus() {
+                    return ApiClient.getJSON(ApiClient.getUrl('OnThisDay/Status')).then(showStatus).catch(function () {
+                        page.querySelector('#OtdTodaySummary').textContent = 'Could not load today\'s list.';
+                    });
+                }
+
+                page.addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        checkFields.forEach(function (field) {
+                            page.querySelector('#' + field).checked = !!config[field];
+                        });
+                        page.querySelector('#Title').value = config.Title || 'On This Day';
+                        page.querySelector('#NewestFirst').value = config.NewestFirst === false ? 'false' : 'true';
+                        page.querySelector('#MaxRowItems').value = config.MaxRowItems || 50;
+                        return loadStatus();
+                    }).then(function () {
+                        Dashboard.hideLoadingMsg();
+                    }, function () {
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+                page.querySelector('#OtdRefresh').addEventListener('click', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.ajax({ type: 'POST', url: ApiClient.getUrl('OnThisDay/Refresh'), dataType: 'json' }).then(function (status) {
+                        showStatus(status);
+                        Dashboard.hideLoadingMsg();
+                    }, function () {
+                        Dashboard.hideLoadingMsg();
+                        Dashboard.alert('Could not refresh. Check the Jellyfin log.');
+                    });
+                });
+
+                page.querySelector('#OnThisDayConfigForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    Dashboard.showLoadingMsg();
+                    // Read the saved settings first so anything not on this page is kept.
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        checkFields.forEach(function (field) {
+                            config[field] = page.querySelector('#' + field).checked;
+                        });
+                        config.Title = page.querySelector('#Title').value.trim() || 'On This Day';
+                        config.NewestFirst = page.querySelector('#NewestFirst').value !== 'false';
+                        config.MaxRowItems = Math.min(200, Math.max(1, parseInt(page.querySelector('#MaxRowItems').value, 10) || 50));
+                        config.Libraries = Array.from(page.querySelectorAll('.otdLibrary')).map(function (select) {
+                            return { LibraryId: select.getAttribute('data-id'), Mode: select.value };
+                        });
+                        return ApiClient.updatePluginConfiguration(pluginId, config);
+                    }).then(function (result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                        // Give the server a moment to apply the change, then show today's list again.
+                        setTimeout(loadStatus, 2500);
+                    }, function () {
+                        Dashboard.hideLoadingMsg();
+                        Dashboard.alert('Could not save the settings.');
+                    });
+                    return false;
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+artifacts/
+tests/integration/work/
+shots/
+shots-tool/
+jellyfin.log

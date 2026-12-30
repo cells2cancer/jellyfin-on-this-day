@@ -1,0 +1,116 @@
+# Every push: build the plugin, run the date tests, then try it on a real Jellyfin 12.4 server with made-up sample videos.
+# Pushing a tag like v1.0.0 also publishes a release and adds it to manifest.json, which is what Jellyfin installs from.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "VERSION=${GITHUB_REF_NAME#v}.0" >> "$GITHUB_ENV"
+          else
+            echo "VERSION=0.0.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Date tests
+        run: dotnet test Jellyfin.Plugin.OnThisDay.Tests --configuration Release
+
+      - name: Build
+        run: |
+          dotnet build Jellyfin.Plugin.OnThisDay --configuration Release \
+            -p:Version="$VERSION" -p:AssemblyVersion="$VERSION" -p:FileVersion="$VERSION"
+
+      - name: Try it on a real Jellyfin server
+        env:
+          KEEP_SERVER: "1"
+        run: bash tests/integration/run.sh Jellyfin.Plugin.OnThisDay/bin/Release/net10.0/Jellyfin.Plugin.OnThisDay.dll
+
+      - name: Take pictures of the home row
+        id: pictures
+        continue-on-error: true
+        run: |
+          mkdir -p shots-tool && cd shots-tool
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          cp ../tests/integration/screenshot.mjs .
+          node screenshot.mjs ../tests/integration/work/expected.json.session ../shots
+
+      - name: Keep the pictures
+        if: always()
+        continue-on-error: true
+        run: |
+          docker logs otd-jellyfin > jellyfin.log 2>&1 || true
+          mkdir -p shots && cp jellyfin.log shots/ || true
+          cd shots
+          git init -q -b ci-screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Pictures from run ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-screenshots
+
+      - name: Stop the test server
+        if: always()
+        run: docker rm -f otd-jellyfin >/dev/null 2>&1 || true
+
+      - name: Package
+        run: |
+          ZIP="on-this-day_${VERSION}.zip"
+          mkdir -p artifacts
+          zip -j "artifacts/$ZIP" Jellyfin.Plugin.OnThisDay/bin/Release/net10.0/Jellyfin.Plugin.OnThisDay.dll
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+          echo "CHECKSUM=$(md5sum "artifacts/$ZIP" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: on-this-day
+          path: artifacts/*.zip
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")"
+          NOTES="${NOTES:-Release $VERSION}"
+          { echo "NOTES<<NOTES_EOF"; echo "$NOTES"; echo "NOTES_EOF"; } >> "$GITHUB_ENV"
+          gh release create "$GITHUB_REF_NAME" "artifacts/$ZIP" --title "On This Day $VERSION" --notes "$NOTES"
+
+      - name: Add release to manifest.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          git fetch origin main
+          git checkout main
+          python3 scripts/update_manifest.py --version "$VERSION" --checksum "$CHECKSUM" \
+            --url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${ZIP}" \
+            --changelog "$NOTES"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Add ${VERSION} to manifest.json"
+          git push origin main
