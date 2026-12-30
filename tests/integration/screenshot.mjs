@@ -54,6 +54,35 @@ async function shoot(name, viewport) {
         });
         log.push(`[${name}] ${JSON.stringify(facts)}`);
     }
+    if (name === 'home-desktop') {
+        // The settings page, as an admin sees it in the dashboard.
+        try {
+            await page.goto(session.base + '/web/#/configurationpage?name=' + encodeURIComponent('On This Day'));
+            await page.waitForSelector('#OnThisDayConfigPage #OtdTodaySummary strong', { timeout: 60000 });
+            await page.waitForTimeout(1500);
+            await page.screenshot({ path: `${out}/settings.png`, fullPage: true });
+            const settings = await page.evaluate(() => ({
+                summary: document.querySelector('#OtdTodaySummary')?.innerText,
+                listed: document.querySelector('#OtdTodayList')?.innerText.split('\n').length,
+                libraries: Array.from(document.querySelectorAll('.otdLibrary')).map(select => select.getAttribute('label') + '=' + select.value),
+                ticked: Array.from(document.querySelectorAll('#OnThisDayConfigForm input[type=checkbox]')).map(box => box.id + '=' + box.checked),
+                title: document.querySelector('#Title')?.value,
+                order: document.querySelector('#NewestFirst')?.value,
+                max: document.querySelector('#MaxRowItems')?.value
+            }));
+            log.push(`[settings] ${JSON.stringify(settings)}`);
+
+            // Save once, unchanged, and make sure the page and the server are both still happy.
+            await page.locator('#OnThisDayConfigForm button[type="submit"]').click();
+            await page.waitForTimeout(4000);
+            const after = await page.evaluate(() => document.querySelector('#OtdTodaySummary')?.innerText);
+            log.push(`[settings] after save: ${after}`);
+        } catch (error) {
+            log.push(`[settings] could not show the settings page: ${error.message}`);
+            await page.screenshot({ path: `${out}/settings-problem.png`, fullPage: true }).catch(() => {});
+        }
+    }
+
     await context.close();
     return rowShown;
 }
