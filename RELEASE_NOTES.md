@@ -1,1 +1,1 @@
-Now works on Jellyfin 12.0 and newer. The first release only installed on 12.4.
+TV shows, movies and home videos now each get their own row on the home screen. You can go back to one row with everything in the settings.

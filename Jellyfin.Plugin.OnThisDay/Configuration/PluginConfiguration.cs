@@ -78,6 +78,12 @@ public class PluginConfiguration : BasePluginConfiguration
     public bool EnableHomeRow { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the home screen gets one row each for TV shows, movies and home videos
+    /// instead of a single row with everything.
+    /// </summary>
+    public bool SeparateRows { get; set; } = true;
+
+    /// <summary>
     /// Gets or sets a value indicating whether an "On This Day" collection is kept for TV apps.
     /// </summary>
     public bool EnableCollection { get; set; } = true;

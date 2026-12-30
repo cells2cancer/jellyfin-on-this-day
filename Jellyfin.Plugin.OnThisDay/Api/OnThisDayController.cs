@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
@@ -57,22 +58,38 @@ public class OnThisDayController : ControllerBase
 
         var snapshot = _service.GetToday();
         var limit = Math.Clamp(configuration.MaxRowItems, 1, 200);
+        result.SeparateRows = configuration.SeparateRows;
         result.Date = snapshot.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         result.DateLabel = snapshot.Date.ToString("MMMM d", CultureInfo.InvariantCulture);
         result.Total = snapshot.Items.Count;
         result.CollectionId = _service.GetCollectionId()?.ToString("N", CultureInfo.InvariantCulture);
-        result.Items = snapshot.Items
-            .Take(limit)
+
+        // The limit is for each row, so a long list of episodes can't crowd the movies out.
+        IEnumerable<OnThisDayItem> shown = configuration.SeparateRows
+            ? snapshot.Items.GroupBy(item => RowOf(item.Kind)).SelectMany(row => row.Take(limit))
+            : snapshot.Items.Take(limit);
+        result.Items = shown
             .Select(item => new TodayItemDto
             {
                 Id = item.Id.ToString("N", CultureInfo.InvariantCulture),
                 Year = item.Year,
                 YearsAgo = item.YearsAgo,
                 Label = DateRules.YearsAgoLabel(item.YearsAgo),
-                Kind = item.Kind
+                Kind = item.Kind,
+                Row = RowOf(item.Kind)
             })
             .ToArray();
         return result;
+    }
+
+    private static string RowOf(string kind)
+    {
+        return kind switch
+        {
+            "Episode" or "Series" => "tv",
+            "Movie" => "movies",
+            _ => "home"
+        };
     }
 
     /// <summary>
@@ -172,6 +189,9 @@ public class TodayDto
     /// <summary>Gets or sets today's date written out, such as "December 30".</summary>
     public string DateLabel { get; set; } = string.Empty;
 
+    /// <summary>Gets or sets a value indicating whether TV shows, movies and home videos each get their own row.</summary>
+    public bool SeparateRows { get; set; }
+
     /// <summary>Gets or sets the id of the On This Day collection, if there is one.</summary>
     public string? CollectionId { get; set; }
 
@@ -201,6 +221,9 @@ public class TodayItemDto
 
     /// <summary>Gets or sets the kind: Movie, Series, Episode, Video or HomeVideo.</summary>
     public string Kind { get; set; } = string.Empty;
+
+    /// <summary>Gets or sets the row it belongs in when rows are separate: tv, movies or home.</summary>
+    public string Row { get; set; } = string.Empty;
 }
 
 /// <summary>

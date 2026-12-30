@@ -177,6 +177,22 @@ def main():
     # A refresh looks at every library again, now that the scan is over.
     call("POST", "/OnThisDay/Refresh")
     today = call("GET", "/OnThisDay/Today")
+    check(today["SeparateRows"] is True, "TV shows, movies and home videos get a row each by default")
+    rows = {}
+    for entry in today["Items"]:
+        rows.setdefault(entry["Row"], []).append(entry)
+    kinds = {row: sorted({entry["Kind"] for entry in entries}) for row, entries in rows.items()}
+    print("   ", {row: [entry["Year"] for entry in entries] for row, entries in rows.items()})
+    check(kinds == {"tv": ["Episode", "Series"], "movies": ["Movie"], "home": ["HomeVideo"]}, f"each title is in the right row ({kinds})")
+    check(all([e["Year"] for e in entries] == sorted((e["Year"] for e in entries), reverse=True) for entries in rows.values()),
+          "each row runs from the most recent year to the oldest")
+
+    # The checks below look at the whole list in one piece.
+    config = plugin_config()
+    config["SeparateRows"] = False
+    save_plugin_config(config)
+    today = call("GET", "/OnThisDay/Today")
+    check(today["SeparateRows"] is False, "one combined row can be chosen instead")
     check(today["Date"] == EXPECTED["today"], f"the server's date is {EXPECTED['today']} (plugin says {today['Date']})")
     check(today["Enabled"] is True, "the home row is on by default")
     ids = [entry["Id"] for entry in today["Items"]]
@@ -280,6 +296,16 @@ def main():
     today = call("GET", "/OnThisDay/Today")
     check(len(today["Items"]) == len(EXPECTED["expected"]), "resetting the settings brings every title back")
     call("POST", "/OnThisDay/Refresh")
+
+    config = plugin_config()
+    config["SeparateRows"] = True
+    config["MaxRowItems"] = 1
+    save_plugin_config(config)
+    today = call("GET", "/OnThisDay/Today")
+    check(sorted(entry["Row"] for entry in today["Items"]) == ["home", "movies", "tv"], "the limit on titles applies to each row, not to all of them together")
+    config = plugin_config()
+    config["MaxRowItems"] = 50
+    save_plugin_config(config)
 
     print("Home row script")
     status, headers, script = call("GET", "/OnThisDay/ClientScript", auth=False, raw=True)

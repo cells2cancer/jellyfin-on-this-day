@@ -54,6 +54,12 @@
                         </label>
                         <div class="fieldDescription checkboxFieldDescription">In a web browser, the Jellyfin desktop app, the Jellyfin phone apps, and LG and Samsung TVs. The row is added to the page as it is sent out, so no Jellyfin file is changed. Reload the page after changing this.</div>
                     </div>
+                    <div class="selectContainer">
+                        <select is="emby-select" id="SeparateRows" label="Rows on the home screen">
+                            <option value="true">One row each for TV shows, movies and home videos</option>
+                            <option value="false">One row with everything</option>
+                        </select>
+                    </div>
                     <div class="checkboxContainer checkboxContainer-withDescription">
                         <label>
                             <input is="emby-checkbox" type="checkbox" id="EnableCollection" />
@@ -74,7 +80,7 @@
                         </select>
                     </div>
                     <div class="inputContainer">
-                        <input is="emby-input" type="number" id="MaxRowItems" min="1" max="200" label="Most titles in the home row" />
+                        <input is="emby-input" type="number" id="MaxRowItems" min="1" max="200" label="Most titles in each home row" />
                     </div>
 
                     <h3 class="sectionTitle">Your libraries</h3>
@@ -147,6 +153,7 @@
                         });
                         page.querySelector('#Title').value = config.Title || 'On This Day';
                         page.querySelector('#NewestFirst').value = config.NewestFirst === false ? 'false' : 'true';
+                        page.querySelector('#SeparateRows').value = config.SeparateRows === false ? 'false' : 'true';
                         page.querySelector('#MaxRowItems').value = config.MaxRowItems || 50;
                         return loadStatus();
                     }).then(function () {
@@ -177,6 +184,7 @@
                         });
                         config.Title = page.querySelector('#Title').value.trim() || 'On This Day';
                         config.NewestFirst = page.querySelector('#NewestFirst').value !== 'false';
+                        config.SeparateRows = page.querySelector('#SeparateRows').value !== 'false';
                         config.MaxRowItems = Math.min(200, Math.max(1, parseInt(page.querySelector('#MaxRowItems').value, 10) || 50));
                         config.Libraries = Array.from(page.querySelectorAll('.otdLibrary')).map(function (select) {
                             return { LibraryId: select.getAttribute('data-id'), Mode: select.value };

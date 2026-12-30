@@ -9,6 +9,12 @@
     window.__onThisDayRow = true;
 
     const SECTION_CLASS = 'onThisDaySection';
+    // When rows are separate, this is their order on the page.
+    const ROWS = [
+        { key: 'tv', label: 'TV Shows' },
+        { key: 'movies', label: 'Movies' },
+        { key: 'home', label: 'Home Videos' }
+    ];
     const KEEP_FOR_MS = 5 * 60 * 1000;
     const IDS_PER_REQUEST = 40;
 
@@ -239,6 +245,28 @@
         return promise;
     }
 
+    function rowHtml(title, pairs, today, apiClient, isTv) {
+        const safeTitle = escapeHtml(title);
+        let html = '<div class="verticalSection onThisDayRow">'
+            + '<div class="sectionTitleContainer sectionTitleContainer-cards padded-left">';
+        if (today.CollectionId && !isTv) {
+            html += '<a is="emby-linkbutton" href="#/details?id=' + today.CollectionId + '&serverId=' + apiClient.serverId()
+                + '" class="more button-flat button-flat-mini sectionTitleTextButton">'
+                + '<h2 class="sectionTitle sectionTitle-cards">' + safeTitle + '</h2>'
+                + '<span class="material-icons chevron_right" aria-hidden="true"></span></a>';
+        } else {
+            html += '<h2 class="sectionTitle sectionTitle-cards">' + safeTitle + '</h2>';
+        }
+        html += '</div>';
+
+        // Not "itemsContainer": the home screen calls pause() and resume() on those, which only its own rows have.
+        html += '<div is="emby-scroller" class="padded-top-focusscale padded-bottom-focusscale" data-centerfocus="true">'
+            + '<div class="scrollSlider focuscontainer-x onThisDayItems">'
+            + pairs.map(pair => cardHtml(pair, apiClient)).join('')
+            + '</div></div></div>';
+        return html;
+    }
+
     function fillSection(section, row, apiClient) {
         if (!row.pairs.length) {
             // Nothing today. The hidden placeholder stays so the page isn't asked again and again.
@@ -246,26 +274,19 @@
         }
 
         const today = row.today;
-        const title = escapeHtml(today.Title + ' \u00B7 ' + today.DateLabel);
         const isTv = document.documentElement.classList.contains('layout-tv');
-        let html = '<div class="sectionTitleContainer sectionTitleContainer-cards padded-left">';
-        if (today.CollectionId && !isTv) {
-            html += '<a is="emby-linkbutton" href="#/details?id=' + today.CollectionId + '&serverId=' + apiClient.serverId()
-                + '" class="more button-flat button-flat-mini sectionTitleTextButton">'
-                + '<h2 class="sectionTitle sectionTitle-cards">' + title + '</h2>'
-                + '<span class="material-icons chevron_right" aria-hidden="true"></span></a>';
+        let groups;
+        if (today.SeparateRows) {
+            // One row each for TV shows, movies and home videos; a kind with nothing today gets no row.
+            groups = ROWS.map(kind => ({
+                title: today.Title + ' \u00B7 ' + kind.label,
+                pairs: row.pairs.filter(pair => (pair.entry.Row || 'home') === kind.key)
+            })).filter(group => group.pairs.length);
         } else {
-            html += '<h2 class="sectionTitle sectionTitle-cards">' + title + '</h2>';
+            groups = [{ title: today.Title + ' \u00B7 ' + today.DateLabel, pairs: row.pairs }];
         }
-        html += '</div>';
 
-        // Not "itemsContainer": the home screen calls pause() and resume() on those, which only its own rows have.
-        html += '<div is="emby-scroller" class="padded-top-focusscale padded-bottom-focusscale" data-centerfocus="true">'
-            + '<div class="scrollSlider focuscontainer-x onThisDayItems">'
-            + row.pairs.map(pair => cardHtml(pair, apiClient)).join('')
-            + '</div></div>';
-
-        section.innerHTML = html;
+        section.innerHTML = groups.map(group => rowHtml(group.title, group.pairs, today, apiClient, isTv)).join('');
         section.classList.remove('hide');
     }
 
@@ -286,9 +307,9 @@
 
         addStyles();
 
-        // Add the row right away (hidden) so later page changes don't add it twice.
+        // Add the holder right away (hidden) so later page changes don't add it twice. The rows go inside it.
         const section = document.createElement('div');
-        section.className = 'verticalSection hide ' + SECTION_CLASS;
+        section.className = 'hide ' + SECTION_CLASS;
         placeSection(container, section);
 
         load(apiClient).then(row => {

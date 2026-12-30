@@ -6,7 +6,7 @@ Works on Jellyfin 12.0 and newer.
 
 ## What you get
 
-- **A row on the home screen**, right after My Media, with "30 years ago · 1996" under each title. It shows in a web browser, the Jellyfin desktop app, the Jellyfin phone apps, and LG and Samsung TVs.
+- **Rows on the home screen**, one each for TV shows, movies and home videos, with "30 years ago · 1996" under each title. A kind with nothing today gets no row, and you can have one row with everything instead. They show in a web browser, the Jellyfin desktop app, the Jellyfin phone apps, and LG and Samsung TVs. With KefinTweaks they sit at the very top of the home screen.
 - **An "On This Day" collection**, refilled every day, for Android TV, Fire TV, Roku and Apple TV. Those apps build their own home screen, so no plugin can add a row there.
 
 ## Install
@@ -34,8 +34,9 @@ The file's own date is skipped when more than 20 undated videos share it, since 
 **Dashboard → Plugins → On This Day**
 
 - What to include: movies, episodes, shows (on the day they first aired), home videos.
-- Where it shows up: the home row, the collection, or both.
-- Name, order (most recent first or oldest first), and how many titles the row shows.
+- Where it shows up: the home rows, the collection, or both.
+- Separate rows for TV shows, movies and home videos, or one row with everything.
+- Name, order (most recent first or oldest first), and how many titles each row shows.
 - How each library is treated: movies and shows, my own videos, or left out.
 - A box at the top lists what the plugin found for today, with a **Refresh now** button.
 
@@ -58,4 +59,4 @@ The plugin checks the clock every two minutes instead of relying on a midnight t
 
 ## Building
 
-Every push is built, checked with unit tests, and then tried on real Jellyfin 12.0 and 12.4 servers with made-up sample videos (see `tests/integration`). To release a new version, change the number in `VERSION` and the text in `RELEASE_NOTES.md`; the next push publishes it and adds it to `manifest.json`.
+Every push is built, checked with unit tests, and then tried on real Jellyfin 12.0 and 12.4 servers with made-up sample videos, including once next to KefinTweaks, JavaScript Injector and File Transformation (see `tests/integration`). To release a new version, change the number in `VERSION` and the text in `RELEASE_NOTES.md`; the next push publishes it and adds it to `manifest.json`.

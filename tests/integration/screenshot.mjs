@@ -82,7 +82,8 @@ async function shoot(name, viewport) {
             const section = document.querySelector('.onThisDaySection');
             const sections = Array.from(document.querySelectorAll('.homeSectionsContainer > *'));
             return {
-                title: section.querySelector('.sectionTitle')?.textContent,
+                rows: Array.from(section.querySelectorAll('.onThisDayRow')).map(row =>
+                    (row.querySelector('.sectionTitle')?.textContent || '') + ': ' + row.querySelectorAll('.card').length + ' cards'),
                 cards: section.querySelectorAll('.card').length,
                 position: sections.indexOf(section),
                 sectionCount: sections.length,
