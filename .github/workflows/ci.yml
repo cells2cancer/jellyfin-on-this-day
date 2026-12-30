@@ -1,11 +1,11 @@
 # Every push: build the plugin, run the date tests, then try it on a real Jellyfin 12.4 server with made-up sample videos.
-# Pushing a tag like v1.0.0 also publishes a release and adds it to manifest.json, which is what Jellyfin installs from.
+# When the number in the VERSION file has not been released yet, the push also publishes it as a release and adds it to
+# manifest.json, which is what Jellyfin installs from. To release a new version: change VERSION and RELEASE_NOTES.md.
 name: CI
 
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
@@ -30,11 +30,9 @@ jobs:
 
       - name: Version
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            echo "VERSION=${GITHUB_REF_NAME#v}.0" >> "$GITHUB_ENV"
-          else
-            echo "VERSION=0.0.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
-          fi
+          BASE="$(tr -d ' \n\r' < VERSION)"
+          echo "VERSION=${BASE}.0" >> "$GITHUB_ENV"
+          echo "TAG=v${BASE}" >> "$GITHUB_ENV"
 
       - name: Date tests
         run: dotnet test Jellyfin.Plugin.OnThisDay.Tests --configuration Release
@@ -91,26 +89,33 @@ jobs:
           name: on-this-day
           path: artifacts/*.zip
 
-      - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Has this version been released already?
+        id: released
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES="$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")"
-          NOTES="${NOTES:-Release $VERSION}"
-          { echo "NOTES<<NOTES_EOF"; echo "$NOTES"; echo "NOTES_EOF"; } >> "$GITHUB_ENV"
-          gh release create "$GITHUB_REF_NAME" "artifacts/$ZIP" --title "On This Day $VERSION" --notes "$NOTES"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "yes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main' && steps.released.outputs.yes == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" "artifacts/$ZIP" --target "$GITHUB_SHA" \
+            --title "On This Day ${VERSION}" --notes-file RELEASE_NOTES.md
 
       - name: Add release to manifest.json
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.ref == 'refs/heads/main' && steps.released.outputs.yes == 'false'
         run: |
-          git fetch origin main
-          git checkout main
           python3 scripts/update_manifest.py --version "$VERSION" --checksum "$CHECKSUM" \
-            --url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${ZIP}" \
-            --changelog "$NOTES"
+            --url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ZIP}" \
+            --changelog "$(cat RELEASE_NOTES.md)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add manifest.json
           git commit -m "Add ${VERSION} to manifest.json"
-          git push origin main
+          git push origin HEAD:main

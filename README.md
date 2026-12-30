@@ -58,4 +58,4 @@ The plugin checks the clock every two minutes instead of relying on a midnight t
 
 ## Building
 
-Every push is built, checked with unit tests, and then tried on a real Jellyfin 12.4 server with made-up sample videos (see `tests/integration`). Pushing a tag such as `v1.0.0` publishes a release and adds it to `manifest.json`.
+Every push is built, checked with unit tests, and then tried on a real Jellyfin 12.4 server with made-up sample videos (see `tests/integration`). To release a new version, change the number in `VERSION` and the text in `RELEASE_NOTES.md`; the next push publishes it and adds it to `manifest.json`.
