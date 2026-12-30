@@ -1,1 +1,1 @@
-TV shows, movies and home videos now each get their own row on the home screen. You can go back to one row with everything in the settings.
+The rows now come after Continue Watching (My Media, Continue Watching, On This Day). This also works with KefinTweaks, where the rows used to sit at the very top. A new setting lets you put them after My Media or at the very top instead. The rows have their own left and right arrows, like Jellyfin's other rows, and no longer show a scrollbar.
