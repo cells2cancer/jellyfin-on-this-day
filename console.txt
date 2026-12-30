@@ -1,0 +1,396 @@
+[home-desktop] [debug] [dateFnsLocale] updating date-fns locale en-us
+[home-desktop] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[home-desktop] [debug] [viewContainer] resetting view cache
+[home-desktop] [debug] [LayoutManager] using layout mode modern
+[home-desktop] [debug] [LayoutManager] using legacy layout mode desktop
+[home-desktop] [log] Stored JSON credentials: {}
+[home-desktop] [log] Begin ConnectionManager constructor
+[home-desktop] [info] [jellyfin-web]
+version: 12.0.0
+commit: 
+build: 12.0
+[home-desktop] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[home-desktop] [debug] [appRouter] path did not change, resolving promise
+[home-desktop] [debug] URL candidates: [http://localhost:8096]
+[home-desktop] [debug] creating ApiClient singleton
+[home-desktop] [debug] ApiClient serverAddress: http://localhost:8096
+[home-desktop] [debug] ApiClient appName: Jellyfin%20Web
+[home-desktop] [debug] ApiClient appVersion: 12.0.0
+[home-desktop] [debug] ApiClient deviceName: Chrome
+[home-desktop] [debug] ApiClient deviceId: TW96aWxsYS81LjAgKFgxMTsgTGludXggeDg2XzY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBIZWFkbGVzc0Nocm9tZS8xNjEuMC44MjE5LjQgU2FmYXJpLzUzNy4zNnwxNzk4NjUyMTE5MzY3
+[home-desktop] [debug] loaded ApiClient singleton
+[home-desktop] [debug] [autoCast] initializing connection listener
+[home-desktop] [debug] using default fonts
+[home-desktop] [startGroupCollapsed] loading installed plugins
+[home-desktop] [dir] e
+[home-desktop] [debug] Loading plugin (via dynamic import): playAccessValidation/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): experimentalWarnings/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): htmlAudioPlayer/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): htmlVideoPlayer/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): photoPlayer/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): comicsPlayer/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): bookPlayer/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): youtubePlayer/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): backdropScreensaver/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): pdfPlayer/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): logoScreensaver/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): sessionPlayer/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): chromecastPlayer/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): stillWatching/plugin
+[home-desktop] [debug] Loading plugin (via dynamic import): syncPlay/plugin
+[home-desktop] [debug] SyncPlay WrapperFactory setDefaultWrapper: default
+[home-desktop] [debug] SyncPlay WrapperFactory registerWrapper: htmlvideoplayer
+[home-desktop] [debug] SyncPlay WrapperFactory registerWrapper: htmlaudioplayer
+[home-desktop] [debug] finished loading plugins
+[home-desktop] [endGroup] loading installed plugins
+[home-desktop] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[home-desktop] [debug] [appRouter] path did not change, resolving promise
+[home-desktop] [info] [ApiProvider] Could not get current user undefined
+[home-desktop] [log] serviceWorker registered
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/System/Info/Public
+[home-desktop] [debug] [RouterHistory] history update {historyAction: REPLACE, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-desktop] [log] Begin connect
+[home-desktop] [debug] [ConnectionManager] Begin getAvailableServers
+[home-desktop] [log] Begin connectToServers, with 1 servers
+[home-desktop] [debug] [ConnectionManager] begin connectToServer
+[home-desktop] [info] [ConnectionManager] tryReconnect addresses [http://localhost:8096]
+[home-desktop] [log] getTryConnectPromise http://localhost:8096
+[home-desktop] [debug] requesting url: http://localhost:8096/System/Info/Public
+[home-desktop] [debug] fetchWithTimeout: timeoutMs: 20000, url: http://localhost:8096/System/Info/Public
+[home-desktop] [debug] fetchWithTimeout: succeeded connecting to url: http://localhost:8096/System/Info/Public
+[home-desktop] [debug] response status: 200, url: http://localhost:8096/System/Info/Public
+[home-desktop] [log] Reconnect succeeded to http://localhost:8096
+[home-desktop] [log] returning instance from getOrAddApiClient
+[home-desktop] [log] Setting server address to http://localhost:8096
+[home-desktop] [log] resolving connectToServers with result.State: ServerSignIn
+[home-desktop] [debug] [ConnectionRequired] connection state ServerSignIn
+[home-desktop] [debug] [ConnectionRequired] not logged in, redirecting to login page {pathname: /home, search: , hash: , state: null, key: d929tx6c}
+[home-desktop] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-desktop] [debug] [ConnectionRequired] connection state undefined
+[home-desktop] [debug] [ViewManagerPage] loading view [%s] session/login/index.html
+[home-desktop] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[home-desktop] [log] returning instance from getOrAddApiClient
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/QuickConnect/Enabled
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/users/public
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Branding/Configuration
+[home-desktop] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[home-desktop] [log] returning instance from getOrAddApiClient
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/authenticatebyname
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Sessions/Capabilities/Full
+[home-desktop] [log] returning instance from getOrAddApiClient
+[home-desktop] [debug] [autocast] no active cast player
+[home-desktop] [debug] [dateFnsLocale] updating date-fns locale en-us
+[home-desktop] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-desktop] [warning] Not initializing chromecast: chrome object is missing
+[home-desktop] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-desktop] [debug] [ConnectionRequired] connection state undefined
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/OnThisDay/Today
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92/Items?Ids=ad9d0ab75f6e635b3d92315b9fbcc018%2C96d8f75ecccbae7024b3048ca0f5b37c%2Cd279fd5036b7c2437e4b3c2697df9579%2C29355fd6c22c55c98e5102aa415161ae%2C161c2e5b9a777b3d03340f98659fdbb9%2C7c40e5ec0243fcf5b4af11b063805b47%2C064146264ba9adc9ec604459877327fc%2C4aa32c70fce86ed6ef8b3b1f0b0d7339%2C83e53b71d1433c43bb4d6f1e889f3a74%2C2c2c4f54928300dfb6e5c3fabca3dac1&Fields=PrimaryImageAspectRatio&EnableImageTypes=Primary%2CBackdrop%2CThumb&ImageTypeLimit=1
+[home-desktop] CHECK ok   the On This Day rows are on the home screen
+[home-desktop] layout {
+ "container": true,
+ "scriptTag": true,
+ "scriptRan": true,
+ "layoutClasses": "layout-desktop",
+ "finePointer": true,
+ "children": [
+  "verticalSection section0 emby-scroller-container |  | order=0 | display=block | h=285 | y=48 | My Media",
+  "verticalSection section1 emby-scroller-container |  | order=0 | display=block | h=304 | y=333 | Continue Watching",
+  "onThisDaySection |  | order=0 | display=block | h=994 | y=637 | On This Day · TV Shows",
+  "verticalSection section2 hide emby-scroller-container |  | order=0 | display=none | h=0 | y=0 | Continue Listening",
+  "verticalSection section3 hide emby-scroller-container |  | order=0 | display=none | h=0 | y=0 | Continue Reading",
+  "verticalSection section4 |  | order=0 | display=block | h=0 | y=1631 | ",
+  "verticalSection section5 hide emby-scroller-container |  | order=0 | display=none | h=0 | y=0 | Next Up",
+  "section6 |  | order=0 | display=block | h=1511 | y=1631 | Recently Added in Family Tapes",
+  "verticalSection section7 |  | order=0 | display=block | h=0 | y=3142 | ",
+  "verticalSection section8 |  | order=0 | display=block | h=0 | y=3142 | ",
+  "verticalSection section9 |  | order=0 | display=block | h=0 | y=3142 | "
+ ]
+}
+[home-desktop] home {"topToBottom":["My Media","Continue Watching","[On This Day]","Recently Added in Family Tapes"],"above":"Continue Watching","below":"Recently Added in Family Tapes","rows":[{"title":"On This Day · TV Shows","cards":2,"more":0,"arrowsShown":0,"arrowsInPlace":false,"leftOff":true,"rightOff":true,"scrollbar":false,"at":0},{"title":"On This Day · Movies","cards":1,"more":0,"arrowsShown":0,"arrowsInPlace":false,"leftOff":true,"rightOff":true,"scrollbar":false,"at":0},{"title":"On This Day · Home Videos","cards":7,"more":946,"arrowsShown":2,"arrowsInPlace":true,"leftOff":true,"rightOff":false,"scrollbar":false,"at":0}],"othersWithArrows":["My Media","Recently Added in Family Tapes"],"othersWithScrollbar":[]}
+[home-desktop] CHECK ok   the rows come straight after Continue Watching (above them: "Continue Watching"; top to bottom: My Media > Continue Watching > [On This Day] > Recently Added in Family Tapes)
+[home-desktop] CHECK ok   no On This Day row shows a scrollbar
+[home-desktop] CHECK ok   "On This Day · Home Videos" has both arrows, with the left one off at the start ({"title":"On This Day · Home Videos","cards":7,"more":946,"arrowsShown":2,"arrowsInPlace":true,"leftOff":true,"rightOff":false,"scrollbar":false,"at":0})
+[home-desktop] CHECK ok   the arrows sit at the top right of the row, level with its title
+[home-desktop] CHECK ok   rows that fit on screen have no arrows
+[home-desktop] [debug] [bitratetest] 524288 bytes loaded (500000 requested) in 0.002199999999953434 seconds -> 1906501818 bps
+[home-desktop] [debug] [bitratetest] 1048576 bytes loaded (1000000 requested) in 0.0016000000000349246 seconds -> 5242880000 bps
+[home-desktop] [debug] [bitratetest] 4194304 bytes loaded (3000000 requested) in 0.013200000000011642 seconds -> 2542002424 bps
+[home-desktop] [debug] [bitratetest] bitrate detected as 1696.97 Mbps
+[home-desktop] CHECK ok   the right arrow moves the row along (now at 946 of 946) and turns the left arrow on
+[home-desktop] CHECK ok   at the far end the right arrow turns off (at 946 of 946, right arrow off: true)
+[home-desktop] CHECK ok   the left arrow goes back to the start (at 0)
+[home-desktop] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-desktop] [debug] [ViewManagerPage] loading view [%s] itemDetails/index.html
+[home-desktop] [debug] [ConnectionRequired] connection state undefined
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92/Items/24de8abc2f02cab654025e1d9f45cea4
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92/Items?ParentId=24de8abc2f02cab654025e1d9f45cea4&Fields=ItemCounts%2CPrimaryImageAspectRatio%2CCanDelete%2CMediaSourceCount
+[collection] {"name":"On This Day","overview":"","groups":["Schedule: 0","Movies: 10","Movies: 2","Series: 1","Episodes: 1","Videos: 6","Next Up: 0","Items: 0","Additional Parts: 0","Cast & Crew: 0","Guest Stars: 0","Upcoming On TV: 0","Special Features: 0","Music Videos: 0","Scenes: 0","Collections: 0","More Like This: 0"]}
+[home-desktop] CHECK ok   a row's title opens the collection ("On This Day")
+[home-desktop] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-desktop] [debug] [appRouter] path did not change, resolving promise
+[home-desktop] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-desktop] [debug] [viewContainer] resetting view cache
+[home-desktop] [debug] [ConnectionRequired] connection state undefined
+[home-desktop] [debug] [viewContainer] tryRestoreView {url: /configurationpage?name=On%20This%20Day, state: null, autoFocus: false, options: Object}
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/web/configurationpage?name=On%20This%20Day
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Plugins/b7c3f2a4-5d1e-4c8b-9a6f-2e0d7c41a9b5/Configuration
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/OnThisDay/Status
+[settings] {"summary":"Today is December 30. 10 titles came out on this day.","listed":10,"libraries":["Family Tapes=HomeVideos","Home Videos=HomeVideos","Movies=Normal","Shows=Normal"],"ticked":["IncludeMovies=true","IncludeEpisodes=true","IncludeShows=true","IncludeHomeVideos=true","EnableHomeRow=true","EnableCollection=true","UseFileDateForHomeVideos=true"],"title":"On This Day","order":"true","place":"AfterContinueWatching","max":"50"}
+[home-desktop] CHECK ok   the settings page shows where the rows go (AfterContinueWatching)
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Plugins/b7c3f2a4-5d1e-4c8b-9a6f-2e0d7c41a9b5/Configuration
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Plugins/b7c3f2a4-5d1e-4c8b-9a6f-2e0d7c41a9b5/Configuration
+[home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/OnThisDay/Status
+[settings] after save: Today is December 30. 10 titles came out on this day.
+[home-desktop] CHECK ok   saving the settings page works
+[home-nomouse] [debug] [dateFnsLocale] updating date-fns locale en-us
+[home-nomouse] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[home-nomouse] [debug] [viewContainer] resetting view cache
+[home-nomouse] [debug] [LayoutManager] using layout mode modern
+[home-nomouse] [debug] [LayoutManager] using legacy layout mode desktop
+[home-nomouse] [log] Stored JSON credentials: {}
+[home-nomouse] [log] Begin ConnectionManager constructor
+[home-nomouse] [info] [jellyfin-web]
+version: 12.0.0
+commit: 
+build: 12.0
+[home-nomouse] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[home-nomouse] [debug] [appRouter] path did not change, resolving promise
+[home-nomouse] [debug] URL candidates: [http://localhost:8096]
+[home-nomouse] [debug] creating ApiClient singleton
+[home-nomouse] [debug] ApiClient serverAddress: http://localhost:8096
+[home-nomouse] [debug] ApiClient appName: Jellyfin%20Web
+[home-nomouse] [debug] ApiClient appVersion: 12.0.0
+[home-nomouse] [debug] ApiClient deviceName: Chrome
+[home-nomouse] [debug] ApiClient deviceId: TW96aWxsYS81LjAgKFgxMTsgTGludXggeDg2XzY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBIZWFkbGVzc0Nocm9tZS8xNjEuMC44MjE5LjQgU2FmYXJpLzUzNy4zNnwxNzk4NjUyMTQ1MTMy
+[home-nomouse] [debug] loaded ApiClient singleton
+[home-nomouse] [debug] [autoCast] initializing connection listener
+[home-nomouse] [debug] using default fonts
+[home-nomouse] [startGroupCollapsed] loading installed plugins
+[home-nomouse] [dir] e
+[home-nomouse] [debug] Loading plugin (via dynamic import): playAccessValidation/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): experimentalWarnings/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): htmlAudioPlayer/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): htmlVideoPlayer/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): photoPlayer/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): comicsPlayer/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): bookPlayer/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): youtubePlayer/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): backdropScreensaver/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): pdfPlayer/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): logoScreensaver/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): sessionPlayer/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): chromecastPlayer/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): stillWatching/plugin
+[home-nomouse] [debug] Loading plugin (via dynamic import): syncPlay/plugin
+[home-nomouse] [debug] SyncPlay WrapperFactory setDefaultWrapper: default
+[home-nomouse] [debug] SyncPlay WrapperFactory registerWrapper: htmlvideoplayer
+[home-nomouse] [debug] SyncPlay WrapperFactory registerWrapper: htmlaudioplayer
+[home-nomouse] [debug] finished loading plugins
+[home-nomouse] [endGroup] loading installed plugins
+[home-nomouse] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[home-nomouse] [debug] [appRouter] path did not change, resolving promise
+[home-nomouse] [info] [ApiProvider] Could not get current user undefined
+[home-nomouse] [log] serviceWorker registered
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/System/Info/Public
+[home-nomouse] [debug] [RouterHistory] history update {historyAction: REPLACE, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-nomouse] [log] Begin connect
+[home-nomouse] [debug] [ConnectionManager] Begin getAvailableServers
+[home-nomouse] [log] Begin connectToServers, with 1 servers
+[home-nomouse] [debug] [ConnectionManager] begin connectToServer
+[home-nomouse] [info] [ConnectionManager] tryReconnect addresses [http://localhost:8096]
+[home-nomouse] [log] getTryConnectPromise http://localhost:8096
+[home-nomouse] [debug] requesting url: http://localhost:8096/System/Info/Public
+[home-nomouse] [debug] fetchWithTimeout: timeoutMs: 20000, url: http://localhost:8096/System/Info/Public
+[home-nomouse] [debug] fetchWithTimeout: succeeded connecting to url: http://localhost:8096/System/Info/Public
+[home-nomouse] [debug] response status: 200, url: http://localhost:8096/System/Info/Public
+[home-nomouse] [log] Reconnect succeeded to http://localhost:8096
+[home-nomouse] [log] returning instance from getOrAddApiClient
+[home-nomouse] [log] Setting server address to http://localhost:8096
+[home-nomouse] [log] resolving connectToServers with result.State: ServerSignIn
+[home-nomouse] [debug] [ConnectionRequired] connection state ServerSignIn
+[home-nomouse] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[home-nomouse] [debug] [ConnectionRequired] not logged in, redirecting to login page {pathname: /home, search: , hash: , state: null, key: xscxbqah}
+[home-nomouse] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-nomouse] [debug] [ConnectionRequired] connection state undefined
+[home-nomouse] [debug] [ViewManagerPage] loading view [%s] session/login/index.html
+[home-nomouse] [log] returning instance from getOrAddApiClient
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/QuickConnect/Enabled
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/users/public
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Branding/Configuration
+[home-nomouse] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[home-nomouse] [log] returning instance from getOrAddApiClient
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/authenticatebyname
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Sessions/Capabilities/Full
+[home-nomouse] [log] returning instance from getOrAddApiClient
+[home-nomouse] [debug] [autocast] no active cast player
+[home-nomouse] [debug] [dateFnsLocale] updating date-fns locale en-us
+[home-nomouse] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-nomouse] [warning] Not initializing chromecast: chrome object is missing
+[home-nomouse] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-nomouse] [debug] [ConnectionRequired] connection state undefined
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/OnThisDay/Today
+[home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92/Items?Ids=ad9d0ab75f6e635b3d92315b9fbcc018%2C96d8f75ecccbae7024b3048ca0f5b37c%2Cd279fd5036b7c2437e4b3c2697df9579%2C29355fd6c22c55c98e5102aa415161ae%2C161c2e5b9a777b3d03340f98659fdbb9%2C7c40e5ec0243fcf5b4af11b063805b47%2C064146264ba9adc9ec604459877327fc%2C4aa32c70fce86ed6ef8b3b1f0b0d7339%2C83e53b71d1433c43bb4d6f1e889f3a74%2C2c2c4f54928300dfb6e5c3fabca3dac1&Fields=PrimaryImageAspectRatio&EnableImageTypes=Primary%2CBackdrop%2CThumb&ImageTypeLimit=1
+[home-nomouse] CHECK ok   the On This Day rows are on the home screen
+[home-nomouse] layout {
+ "container": true,
+ "scriptTag": true,
+ "scriptRan": true,
+ "layoutClasses": "layout-desktop",
+ "finePointer": false,
+ "children": [
+  "verticalSection section0 |  | order=0 | display=block | h=295 | y=48 | My Media",
+  "verticalSection section1 |  | order=0 | display=block | h=304 | y=343 | Continue Watching",
+  "onThisDaySection |  | order=0 | display=block | h=994 | y=647 | On This Day · TV Shows",
+  "verticalSection section2 hide |  | order=0 | display=none | h=0 | y=0 | Continue Listening",
+  "verticalSection section3 hide |  | order=0 | display=none | h=0 | y=0 | Continue Reading",
+  "verticalSection section4 |  | order=0 | display=block | h=0 | y=1641 | ",
+  "verticalSection section5 hide |  | order=0 | display=none | h=0 | y=0 | Next Up",
+  "section6 |  | order=0 | display=block | h=1511 | y=1641 | Recently Added in Family Tapes",
+  "verticalSection section7 |  | order=0 | display=block | h=0 | y=3152 | ",
+  "verticalSection section8 |  | order=0 | display=block | h=0 | y=3152 | ",
+  "verticalSection section9 |  | order=0 | display=block | h=0 | y=3152 | "
+ ]
+}
+[home-nomouse] home {"topToBottom":["My Media","Continue Watching","[On This Day]","Recently Added in Family Tapes"],"above":"Continue Watching","below":"Recently Added in Family Tapes","rows":[{"title":"On This Day · TV Shows","cards":2,"more":0,"arrowsShown":0,"arrowsInPlace":false,"leftOff":true,"rightOff":true,"scrollbar":false,"at":0},{"title":"On This Day · Movies","cards":1,"more":0,"arrowsShown":0,"arrowsInPlace":false,"leftOff":true,"rightOff":true,"scrollbar":false,"at":0},{"title":"On This Day · Home Videos","cards":7,"more":946,"arrowsShown":2,"arrowsInPlace":true,"leftOff":true,"rightOff":false,"scrollbar":false,"at":0}],"othersWithArrows":[],"othersWithScrollbar":["My Media","Recently Added in Family Tapes"]}
+[home-nomouse] CHECK ok   the rows come straight after Continue Watching (above them: "Continue Watching"; top to bottom: My Media > Continue Watching > [On This Day] > Recently Added in Family Tapes)
+[home-nomouse] CHECK ok   no On This Day row shows a scrollbar
+[home-nomouse] CHECK ok   "On This Day · Home Videos" has both arrows, with the left one off at the start ({"title":"On This Day · Home Videos","cards":7,"more":946,"arrowsShown":2,"arrowsInPlace":true,"leftOff":true,"rightOff":false,"scrollbar":false,"at":0})
+[home-nomouse] CHECK ok   the arrows sit at the top right of the row, level with its title
+[home-nomouse] CHECK ok   rows that fit on screen have no arrows
+[home-nomouse] [debug] [bitratetest] 524288 bytes loaded (500000 requested) in 0.002 seconds -> 2097152000 bps
+[home-nomouse] [debug] [bitratetest] 1048576 bytes loaded (1000000 requested) in 0.003099999999976717 seconds -> 2706002581 bps
+[home-nomouse] [debug] [bitratetest] 4194304 bytes loaded (3000000 requested) in 0.0135 seconds -> 2485513481 bps
+[home-nomouse] [debug] [bitratetest] bitrate detected as 1659.26 Mbps
+[home-nomouse] CHECK ok   the right arrow moves the row along (now at 946 of 946) and turns the left arrow on
+[home-nomouse] CHECK ok   at the far end the right arrow turns off (at 946 of 946, right arrow off: true)
+[home-nomouse] CHECK ok   the left arrow goes back to the start (at 0)
+[home-nomouse] NOTE with no mouse, other rows with arrows: []; other rows with a scrollbar: ["My Media","Recently Added in Family Tapes"]
+[home-phone] [debug] [dateFnsLocale] updating date-fns locale en-us
+[home-phone] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[home-phone] [debug] [viewContainer] resetting view cache
+[home-phone] [debug] [LayoutManager] using layout mode modern
+[home-phone] [debug] [LayoutManager] using legacy layout mode mobile
+[home-phone] [log] Stored JSON credentials: {}
+[home-phone] [log] Begin ConnectionManager constructor
+[home-phone] [info] [jellyfin-web]
+version: 12.0.0
+commit: 
+build: 12.0
+[home-phone] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[home-phone] [debug] [appRouter] path did not change, resolving promise
+[home-phone] [debug] URL candidates: [http://localhost:8096]
+[home-phone] [debug] creating ApiClient singleton
+[home-phone] [debug] ApiClient serverAddress: http://localhost:8096
+[home-phone] [debug] ApiClient appName: Jellyfin%20Web
+[home-phone] [debug] ApiClient appVersion: 12.0.0
+[home-phone] [debug] ApiClient deviceName: Chrome%20Android
+[home-phone] [debug] ApiClient deviceId: TW96aWxsYS81LjAgKExpbnV4OyBBbmRyb2lkIDE0OyBQaXhlbCA3KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTYxLjAuODIxOS40IE1vYmlsZSBTYWZhcmkvNTM3LjM2fDE3OTg2NTIxNTgyNjE1
+[home-phone] [debug] loaded ApiClient singleton
+[home-phone] [debug] [autoCast] initializing connection listener
+[home-phone] [debug] using default fonts
+[home-phone] [startGroupCollapsed] loading installed plugins
+[home-phone] [dir] e
+[home-phone] [debug] Loading plugin (via dynamic import): playAccessValidation/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): experimentalWarnings/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): htmlAudioPlayer/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): htmlVideoPlayer/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): photoPlayer/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): comicsPlayer/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): bookPlayer/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): youtubePlayer/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): backdropScreensaver/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): pdfPlayer/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): logoScreensaver/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): sessionPlayer/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): chromecastPlayer/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): stillWatching/plugin
+[home-phone] [debug] Loading plugin (via dynamic import): syncPlay/plugin
+[home-phone] [debug] SyncPlay WrapperFactory setDefaultWrapper: default
+[home-phone] [debug] SyncPlay WrapperFactory registerWrapper: htmlvideoplayer
+[home-phone] [debug] SyncPlay WrapperFactory registerWrapper: htmlaudioplayer
+[home-phone] [debug] finished loading plugins
+[home-phone] [endGroup] loading installed plugins
+[home-phone] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[home-phone] [debug] [appRouter] path did not change, resolving promise
+[home-phone] [info] [ApiProvider] Could not get current user undefined
+[home-phone] [log] serviceWorker registered
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/System/Info/Public
+[home-phone] [debug] [RouterHistory] history update {historyAction: REPLACE, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-phone] [log] Begin connect
+[home-phone] [debug] [ConnectionManager] Begin getAvailableServers
+[home-phone] [log] Begin connectToServers, with 1 servers
+[home-phone] [debug] [ConnectionManager] begin connectToServer
+[home-phone] [info] [ConnectionManager] tryReconnect addresses [http://localhost:8096]
+[home-phone] [log] getTryConnectPromise http://localhost:8096
+[home-phone] [debug] requesting url: http://localhost:8096/System/Info/Public
+[home-phone] [debug] fetchWithTimeout: timeoutMs: 20000, url: http://localhost:8096/System/Info/Public
+[home-phone] [debug] fetchWithTimeout: succeeded connecting to url: http://localhost:8096/System/Info/Public
+[home-phone] [debug] response status: 200, url: http://localhost:8096/System/Info/Public
+[home-phone] [log] Reconnect succeeded to http://localhost:8096
+[home-phone] [log] returning instance from getOrAddApiClient
+[home-phone] [log] Setting server address to http://localhost:8096
+[home-phone] [log] resolving connectToServers with result.State: ServerSignIn
+[home-phone] [debug] [ConnectionRequired] connection state ServerSignIn
+[home-phone] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[home-phone] [debug] [ConnectionRequired] not logged in, redirecting to login page {pathname: /home, search: , hash: , state: null, key: i6kxquqk}
+[home-phone] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-phone] [debug] [ConnectionRequired] connection state undefined
+[home-phone] [debug] [ViewManagerPage] loading view [%s] session/login/index.html
+[home-phone] [log] returning instance from getOrAddApiClient
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/QuickConnect/Enabled
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/users/public
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/Branding/Configuration
+[home-phone] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[home-phone] [log] returning instance from getOrAddApiClient
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/Users/authenticatebyname
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/Sessions/Capabilities/Full
+[home-phone] [log] returning instance from getOrAddApiClient
+[home-phone] [debug] [autocast] no active cast player
+[home-phone] [debug] [dateFnsLocale] updating date-fns locale en-us
+[home-phone] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-phone] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[home-phone] [debug] [ConnectionRequired] connection state undefined
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92
+[home-phone] [debug] chromecast.initialize (applicationId=F007D354)
+[home-phone] [debug] [chromecastPlayer] init success
+[home-phone] [debug] [chromecastPlayer] receiver list empty
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/OnThisDay/Today
+[home-phone] [log] Requesting url without automatic networking: http://localhost:8096/Users/5a334b8139ca4ed0a23423a4c443cc92/Items?Ids=ad9d0ab75f6e635b3d92315b9fbcc018%2C96d8f75ecccbae7024b3048ca0f5b37c%2Cd279fd5036b7c2437e4b3c2697df9579%2C29355fd6c22c55c98e5102aa415161ae%2C161c2e5b9a777b3d03340f98659fdbb9%2C7c40e5ec0243fcf5b4af11b063805b47%2C064146264ba9adc9ec604459877327fc%2C4aa32c70fce86ed6ef8b3b1f0b0d7339%2C83e53b71d1433c43bb4d6f1e889f3a74%2C2c2c4f54928300dfb6e5c3fabca3dac1&Fields=PrimaryImageAspectRatio&EnableImageTypes=Primary%2CBackdrop%2CThumb&ImageTypeLimit=1
+[home-phone] CHECK ok   the On This Day rows are on the home screen
+[home-phone] layout {
+ "container": true,
+ "scriptTag": true,
+ "scriptRan": true,
+ "layoutClasses": "layout-mobile",
+ "finePointer": false,
+ "children": [
+  "verticalSection section0 |  | order=0 | display=block | h=252 | y=48 | My Media",
+  "verticalSection section1 |  | order=0 | display=block | h=271 | y=300 | Continue Watching",
+  "onThisDaySection |  | order=0 | display=block | h=903 | y=571 | On This Day · TV Shows",
+  "verticalSection section2 hide |  | order=0 | display=none | h=0 | y=0 | Continue Listening",
+  "verticalSection section3 hide |  | order=0 | display=none | h=0 | y=0 | Continue Reading",
+  "verticalSection section4 |  | order=0 | display=block | h=0 | y=1474 | ",
+  "verticalSection section5 hide |  | order=0 | display=none | h=0 | y=0 | Next Up",
+  "section6 |  | order=0 | display=block | h=1163 | y=1474 | Recently Added in Family Tapes",
+  "verticalSection section7 |  | order=0 | display=block | h=0 | y=2637 | ",
+  "verticalSection section8 |  | order=0 | display=block | h=0 | y=2637 | ",
+  "verticalSection section9 |  | order=0 | display=block | h=0 | y=2637 | "
+ ]
+}
+[home-phone] home {"topToBottom":["My Media","Continue Watching","[On This Day]","Recently Added in Family Tapes"],"above":"Continue Watching","below":"Recently Added in Family Tapes","rows":[{"title":"On This Day · TV Shows","cards":2,"more":195,"arrowsShown":0,"arrowsInPlace":true,"leftOff":null,"rightOff":null,"scrollbar":false,"at":0},{"title":"On This Day · Movies","cards":1,"more":0,"arrowsShown":0,"arrowsInPlace":true,"leftOff":null,"rightOff":null,"scrollbar":false,"at":0},{"title":"On This Day · Home Videos","cards":7,"more":1678,"arrowsShown":0,"arrowsInPlace":true,"leftOff":null,"rightOff":null,"scrollbar":false,"at":0}],"othersWithArrows":[],"othersWithScrollbar":[]}
+[home-phone] CHECK ok   the rows come straight after Continue Watching (above them: "Continue Watching"; top to bottom: My Media > Continue Watching > [On This Day] > Recently Added in Family Tapes)
+[home-phone] CHECK ok   no On This Day row shows a scrollbar
+[home-phone] CHECK ok   Jellyfin is using its phone layout (layout-mobile)
+[home-phone] CHECK ok   on a phone the rows have no arrows (they are swiped)
+[home-phone] CHECK ok   on a phone a row with more titles than fit can be moved sideways (moved to 150)
+27 of 27 browser checks passed

@@ -1,0 +1,1077 @@
+[kefin-home-desktop] [debug] [dateFnsLocale] updating date-fns locale en-us
+[kefin-home-desktop] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[kefin-home-desktop] [debug] [viewContainer] resetting view cache
+[kefin-home-desktop] [debug] [LayoutManager] using layout mode modern
+[kefin-home-desktop] [debug] [LayoutManager] using legacy layout mode desktop
+[kefin-home-desktop] [log] Stored JSON credentials: {}
+[kefin-home-desktop] [log] Begin ConnectionManager constructor
+[kefin-home-desktop] [info] [jellyfin-web]
+version: 12.0.0
+commit: 
+build: 12.0
+[kefin-home-desktop] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[kefin-home-desktop] [debug] [appRouter] path did not change, resolving promise
+[kefin-home-desktop] [debug] URL candidates: [http://localhost:8096]
+[kefin-home-desktop] [debug] creating ApiClient singleton
+[kefin-home-desktop] [debug] ApiClient serverAddress: http://localhost:8096
+[kefin-home-desktop] [debug] ApiClient appName: Jellyfin%20Web
+[kefin-home-desktop] [debug] ApiClient appVersion: 12.0.0
+[kefin-home-desktop] [debug] ApiClient deviceName: Chrome
+[kefin-home-desktop] [debug] ApiClient deviceId: TW96aWxsYS81LjAgKFgxMTsgTGludXggeDg2XzY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBIZWFkbGVzc0Nocm9tZS8xNjEuMC44MjE5LjQgU2FmYXJpLzUzNy4zNnwxNzk4NjUyMTk3NTkz
+[kefin-home-desktop] [debug] loaded ApiClient singleton
+[kefin-home-desktop] [debug] [autoCast] initializing connection listener
+[kefin-home-desktop] [debug] using default fonts
+[kefin-home-desktop] [startGroupCollapsed] loading installed plugins
+[kefin-home-desktop] [dir] e
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): playAccessValidation/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): experimentalWarnings/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): htmlAudioPlayer/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): htmlVideoPlayer/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): photoPlayer/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): comicsPlayer/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): bookPlayer/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): youtubePlayer/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): backdropScreensaver/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): pdfPlayer/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): logoScreensaver/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): sessionPlayer/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): chromecastPlayer/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): stillWatching/plugin
+[kefin-home-desktop] [debug] Loading plugin (via dynamic import): syncPlay/plugin
+[kefin-home-desktop] [debug] SyncPlay WrapperFactory setDefaultWrapper: default
+[kefin-home-desktop] [debug] SyncPlay WrapperFactory registerWrapper: htmlvideoplayer
+[kefin-home-desktop] [debug] SyncPlay WrapperFactory registerWrapper: htmlaudioplayer
+[kefin-home-desktop] [debug] finished loading plugins
+[kefin-home-desktop] [endGroup] loading installed plugins
+[kefin-home-desktop] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[kefin-home-desktop] [debug] [appRouter] path did not change, resolving promise
+[kefin-home-desktop] [info] [ApiProvider] Could not get current user undefined
+[kefin-home-desktop] [log] serviceWorker registered
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/System/Info/Public
+[kefin-home-desktop] [debug] [RouterHistory] history update {historyAction: REPLACE, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[kefin-home-desktop] [log] Begin connect
+[kefin-home-desktop] [debug] [ConnectionManager] Begin getAvailableServers
+[kefin-home-desktop] [log] Begin connectToServers, with 1 servers
+[kefin-home-desktop] [debug] [ConnectionManager] begin connectToServer
+[kefin-home-desktop] [info] [ConnectionManager] tryReconnect addresses [http://localhost:8096]
+[kefin-home-desktop] [log] [KefinTweaks Injector] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks Injector] Injector script loaded. Available at window.KefinTweaks
+[kefin-home-desktop] [log] getTryConnectPromise http://localhost:8096
+[kefin-home-desktop] [debug] requesting url: http://localhost:8096/System/Info/Public
+[kefin-home-desktop] [debug] fetchWithTimeout: timeoutMs: 20000, url: http://localhost:8096/System/Info/Public
+[kefin-home-desktop] [debug] fetchWithTimeout: succeeded connecting to url: http://localhost:8096/System/Info/Public
+[kefin-home-desktop] [debug] response status: 200, url: http://localhost:8096/System/Info/Public
+[kefin-home-desktop] [log] Reconnect succeeded to http://localhost:8096
+[kefin-home-desktop] [log] returning instance from getOrAddApiClient
+[kefin-home-desktop] [log] Setting server address to http://localhost:8096
+[kefin-home-desktop] [log] resolving connectToServers with result.State: ServerSignIn
+[kefin-home-desktop] [debug] [ConnectionRequired] connection state ServerSignIn
+[kefin-home-desktop] [debug] [ConnectionRequired] not logged in, redirecting to login page {pathname: /home, search: , hash: , state: null, key: 8pybr5n1}
+[kefin-home-desktop] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[kefin-home-desktop] [debug] [ConnectionRequired] connection state undefined
+[kefin-home-desktop] [debug] [ViewManagerPage] loading view [%s] session/login/index.html
+[kefin-home-desktop] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[kefin-home-desktop] [log] returning instance from getOrAddApiClient
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/QuickConnect/Enabled
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/users/public
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Branding/Configuration
+[kefin-home-desktop] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[kefin-home-desktop] [log] returning instance from getOrAddApiClient
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/authenticatebyname
+[kefin-home-desktop] [log] [KefinTweaks Startup] Timeout waiting for user login
+[kefin-home-desktop] [log] [KefinTweaks Injector] Starting KefinTweaks initialization...
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Sessions/Capabilities/Full
+[kefin-home-desktop] [log] returning instance from getOrAddApiClient
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f
+[kefin-home-desktop] [log] [KefinTweaks Startup] User is admin
+[kefin-home-desktop] [debug] [autocast] no active cast player
+[kefin-home-desktop] [debug] [dateFnsLocale] updating date-fns locale en-us
+[kefin-home-desktop] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[kefin-home-desktop] [warning] Not initializing chromecast: chrome object is missing
+[kefin-home-desktop] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[kefin-home-desktop] [debug] [ConnectionRequired] connection state undefined
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/JavaScriptInjector/private.js?v=639342489972803167
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/OnThisDay/Today
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Ids=ad9d0ab75f6e635b3d92315b9fbcc018%2C96d8f75ecccbae7024b3048ca0f5b37c%2Cd279fd5036b7c2437e4b3c2697df9579%2C29355fd6c22c55c98e5102aa415161ae%2C161c2e5b9a777b3d03340f98659fdbb9%2C7c40e5ec0243fcf5b4af11b063805b47%2C064146264ba9adc9ec604459877327fc%2C4aa32c70fce86ed6ef8b3b1f0b0d7339%2C83e53b71d1433c43bb4d6f1e889f3a74%2C2c2c4f54928300dfb6e5c3fabca3dac1&Fields=PrimaryImageAspectRatio&EnableImageTypes=Primary%2CBackdrop%2CThumb&ImageTypeLimit=1
+[kefin-home-desktop] [log] [KefinTweaks Loader] Module loaded (68 script definitions)
+[kefin-home-desktop] [log] [KefinTweaks Injector] Jellyfin major version: 12
+[kefin-home-desktop] [log] [KefinTweaks Injector] Applying ordered assets: 76 stamp= https://cdn.jsdelivr.net/gh/ranaldsgift/KefinTweaks@latest/|12|full|utils,skinConfigLegacyDefaults,skinConfig,ui,homeScreenConfig2,homeScreen-migration,homeScreen-user-configuration,homeScreenCustomItemsEditor,homeScreenEditorProfiles,homeScreenAdvancedEditor,homeScreenConfigCommunity,studiosCache,libraryCacheUtils,localStorageCache,indexedDBCache,modal,homeScreenPin,userHelper,dataHelper,apiHelper,homescreenBenchmark,moviesCache,seriesCache,peopleCache,libraryCache,websocketHelper,cardBuilder,homeScreenSectionConfigure,sectionHelper,toaster,homeScreenSectionEditor,homeScreen-configuration,statistics,watchlist-configuration,skinManager,homeScreen,watchlist,search,headerTabs,customMenuLinks,games,infiniteScroll,removeContinue,subtitleSearch,breadcrumbs,playlist,flattenSingleSeasonShows,seriesInfo,versionPreferences,collections,search-configuration,seriesEpisodes-configuration,seriesInfo-configuration,versionPreferences-configuration,customMenuLinks-configuration,thumbnailScrubber-configuration,watchTogether-configuration,skinManager-configuration,userManager-configuration
+[kefin-home-desktop] [log] [KefinTweaks Injector] Live ordered inject complete
+[kefin-home-desktop] [log] [KefinTweaks Utils] Initializing
+[kefin-home-desktop] [log] [KefinTweaks Utils] Installed History API view bridge (pushState/replaceState/popstate/hashchange)
+[kefin-home-desktop] [log] [KefinTweaks Utils] Stored original Emby.Page.onViewShow
+[kefin-home-desktop] [log] [KefinTweaks Utils] Hooked into Emby.Page.onViewShow
+[kefin-home-desktop] [log] [KefinTweaks Utils] User is logged in
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 1)
+[kefin-home-desktop] [log] [KefinTweaks Utils] Navigation chrome handler installed (active-page + custom pages + fallback)
+[kefin-home-desktop] [log] [KefinTweaks Utils] Initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks Utils] Available at window.KefinTweaksUtils
+[kefin-home-desktop] [log] [KefinTweaks Legacy Skin Defaults] Canonical defaults (v0.3.5) loaded. Available at window.KefinTweaksLegacySkinDefaults
+[kefin-home-desktop] [log] [KefinTweaks SkinConfig] Default skin configuration loaded. Available at window.KefinTweaksDefaultSkinsConfig
+[kefin-home-desktop] [log] [KefinTweaks UI] UI utilities loaded
+[kefin-home-desktop] [log] [KefinTweaks UI] Available at window.KefinTweaksUI
+[kefin-home-desktop] [log] [KefinTweaks HomeConfig2] Configuration loaded
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen Migration] HomeScreen migration module loaded
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 2)
+[kefin-home-desktop] [log] [KefinTweaks User HomeScreen Config] Registered preferences page handler
+[kefin-home-desktop] [log] [KefinTweaks User HomeScreen Config] User Home Screen Configuration loaded
+[kefin-home-desktop] [log] [KefinTweaks StudiosCache] Module loaded
+[kefin-home-desktop] [log] [KefinTweaks LocalStorageCache] LocalStorageCache manager loaded
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] IndexedDBCache instance created
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] IndexedDBCache manager loaded
+[kefin-home-desktop] [log] [KefinTweaks Utils] Shared body observer started
+[kefin-home-desktop] [log] [KefinTweaks HomeScreenPin] Module loaded
+[kefin-home-desktop] [log] [KefinTweaks UserHelper] Module loaded and available at window.userHelper
+[kefin-home-desktop] [log] [KefinTweaks DataHelper] Module loaded and available at window.dataHelper
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Items
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] Module loaded and available at window.apiHelper
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 3)
+[kefin-home-desktop] [log] [KefinHomeScreenBenchmark] loaded
+[kefin-home-desktop] [log] [KefinTweaks Movies Cache] Module loaded
+[kefin-home-desktop] [log] [KefinTweaks Series Cache] Module loaded
+[kefin-home-desktop] [log] [KefinTweaks PeopleCache] Module loaded
+[kefin-home-desktop] [log] [KefinTweaks LibraryCache] Module loaded
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] Module loaded and available at window.cardBuilder
+[kefin-home-desktop] [log] [KefinTweaks WebSocketHelper] Registered listener for message type: UserDataChanged (1 total) {deliveryMode: pending, canSubscribe: true}
+[kefin-home-desktop] [log] [KefinTweaks WebSocketHelper] Subscribed via ApiClient.subscribe for UserDataChanged
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] Listening for UserDataChanged to sync card resume attributes
+[kefin-home-desktop] [log] [KefinTweaks WebSocketHelper] Registered listener for message type: LibraryChanged (1 total) {deliveryMode: subscribe, canSubscribe: true}
+[kefin-home-desktop] [log] [KefinTweaks WebSocketHelper] Subscribed via ApiClient.subscribe for LibraryChanged
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder][LiveSync] Listening for LibraryChanged to sync visible card metadata {deliveryMode: subscribe}
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder][LiveSync] Editor-close live sync observer started
+[kefin-home-desktop] [log] [KefinTweaks HomeSectionConfigure] Module loaded
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] sectionHelper ready
+[kefin-home-desktop] [log] [KefinTweaks Toaster] Initializing
+[kefin-home-desktop] [log] [KefinTweaks Toaster] Initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks Toaster] Available at window.KefinTweaksToaster
+[kefin-home-desktop] [log] [KefinTweaks Section Editor] Home Screen Section Editor loaded
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen Config] Home Screen Configuration UI loaded
+[kefin-home-desktop] [log] [KefinTweaks Statistics] Module loaded
+[kefin-home-desktop] [log] [KefinTweaks Watchlist Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Home sections container already present; enhancing
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 4)
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 5)
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Initializing Home Screen v3...
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Cancelled home sections ready wait
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Seasonal background and animations are disabled
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] Fetching user display preferences
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Custom watchlist icon CSS added
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 6)
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Watchlist functionality initialized
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Registering item detail page handler with KefinTweaksUtils
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 7)
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Item detail page handler initialized via KefinTweaksUtils
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks WebSocketHelper] Registered listener for message type: UserDataChanged (2 total) {deliveryMode: subscribe, canSubscribe: true}
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Playback and watch status monitoring initialized via WebSocket
+[kefin-home-desktop] [log] [KefinTweaks Search] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks Search] Registering search page handler with KefinTweaksUtils
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 8)
+[kefin-home-desktop] [log] [KefinTweaks Search] Search hook initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks Search] Initialized successfully
+[kefin-home-desktop] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[kefin-home-desktop] [log] [KefinTweaks HeaderTabs] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 9)
+[kefin-home-desktop] [log] [KefinTweaks HeaderTabs] onViewPage handler triggered for view: home
+[kefin-home-desktop] [log] [KefinTweaks HeaderTabs] Target tab is already active
+[kefin-home-desktop] [log] [KefinTweaks HeaderTabs] Registered onViewPage handler for syncActiveTabState
+[kefin-home-desktop] [log] [KefinTweaks HeaderTabs] Header tabs functionality initialized
+[kefin-home-desktop] [log] [KefinTweaks CustomMenuLinks] Script loaded - JS Injector mode
+[kefin-home-desktop] [log] [KefinTweaks CustomMenuLinks] Utils available, initializing custom menu links
+[kefin-home-desktop] [log] [KefinTweaks CustomMenuLinks] No custom menu links configured
+[kefin-home-desktop] [log] [KefinTweaks CustomMenuLinks] Custom menu links functionality initialized
+[kefin-home-desktop] [log] [KefinTweaks Games] Script loaded
+[kefin-home-desktop] [warning] [KefinTweaks Games] kefinTweaksRoot not configured; cannot register Games pages
+[kefin-home-desktop] [log] [KefinTweaks InfiniteScroll] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 10)
+[kefin-home-desktop] [log] [KefinTweaks InfiniteScroll] Initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks RemoveContinue] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks RemoveContinue] Added remove continue watching button for item a1c664bc06aa1c33049883b9ba202822
+[kefin-home-desktop] [log] [KefinTweaks RemoveContinue] Added remove continue watching button for item a1c664bc06aa1c33049883b9ba202822
+[kefin-home-desktop] [log] [KefinTweaks RemoveContinue] Initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks SubtitleSearch] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks SubtitleSearch] Initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks SubtitleSearch] User is admin, has subtitle management permission
+[kefin-home-desktop] [log] [KefinTweaks SubtitleSearch] User has subtitle management permission, initializing...
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 11)
+[kefin-home-desktop] [log] [KefinTweaks SubtitleSearch] Subtitle search functionality initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks Breadcrumbs] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks Breadcrumbs] Initializing breadcrumbs...
+[kefin-home-desktop] [log] [KefinTweaks Breadcrumbs] Registering breadcrumb handler with KefinTweaksUtils
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 12)
+[kefin-home-desktop] [log] [KefinTweaks Breadcrumbs] Breadcrumbs initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks Playlist] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks Playlist] Registering playlist handler with KefinTweaksUtils
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 13)
+[kefin-home-desktop] [log] [KefinTweaks Playlist] Playlist hook initialized successfully
+[kefin-home-desktop] [log] [KefinTweaks Playlist] Module loaded and ready
+[kefin-home-desktop] [log] [KefinTweaks SeriesEpisodes] Registering series episodes handler with KefinTweaksUtils
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 14)
+[kefin-home-desktop] [log] [KefinTweaks SeriesEpisodes] Series episodes hook initialized
+[kefin-home-desktop] [log] [KefinTweaks SeriesEpisodes] Script loaded successfully
+[kefin-home-desktop] [log] [KefinTweaks SeriesInfo] Registering series info handler with KefinTweaksUtils
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 15)
+[kefin-home-desktop] [log] [KefinTweaks SeriesInfo] Series info hook initialized
+[kefin-home-desktop] [log] [KefinTweaks SeriesInfo] Module loaded and ready
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 16)
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 17)
+[kefin-home-desktop] [log] [KefinTweaks VersionPreferences] Initialized
+[kefin-home-desktop] [log] [KefinTweaks Collections] Registering collections handler with KefinTweaksUtils
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 18)
+[kefin-home-desktop] [log] [KefinTweaks Collections] Collections hook initialized
+[kefin-home-desktop] [log] [KefinTweaks Collections] Script loaded successfully
+[kefin-home-desktop] [log] [KefinTweaks Search Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks SeriesEpisodes Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks SeriesInfo Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks VersionPreferences Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks CustomMenuLinks Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks ThumbnailScrubber Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks WatchTogether Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks SkinManager Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks UserManager Config] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks Configuration] Initializing...
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen Migration] No legacy homeScreen config found, skipping migration
+[kefin-home-desktop] [log] [KefinTweaks Configuration] Script loaded
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 19)
+[kefin-home-desktop] [log] [KefinTweaks Configuration] Registered onViewPage handler
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 20)
+[kefin-home-desktop] [log] [KefinTweaks Utils] Successfully added custom menu link: KefinTweaks
+[kefin-home-desktop] [log] [KefinTweaks Configuration] Configuration link added to custom menu
+[kefin-home-desktop] [warning] [KefinTweaks Utils] CustomTabs plugin not found.
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered custom page: #/watchlist ("Watchlist")
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Registered custom page Watchlist
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Adding custom menu link for Watchlist
+[kefin-home-desktop] [log] [KefinTweaks Utils] Successfully added custom menu link: Watchlist
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Added Watchlist menu link (#/watchlist)
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 21)
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Registered onViewPage handler for Watchlist
+[kefin-home-desktop] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[kefin-home-desktop] [log] [KefinTweaks HeaderTabs] Added click listeners to 2 buttons
+[kefin-home-desktop] [log] [KefinTweaks LocalStorageCache] Cached data for userDisplayPreferences: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks User HomeScreen Config] Enabled Kefin sections from native homesectionN: [my-media, continueWatching, continueListening, continueReading, liveTv-browse, liveTv-on-now, nextUp]
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Loaded 0 themes from admin config
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Loading selected skin: Jellyfin Default
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] No default color scheme for skin 'Jellyfin Default', removing CSS
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] SkinManager initializing...
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Skin 'Jamfin' is not supported for server version 12
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Skin 'Finity' is not supported for server version 12
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Skin 'JellySkin' is not supported for server version 12
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Filtered skins by server version: 25 -> 22 (removed 3 incompatible skins)
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Loaded 22 enabled skins (25 enabled, 0 disabled). Merged config available at window.KefinTweaksSkinConfig
+[kefin-home-desktop] [log] [KefinTweaks Loader] Synced KefinTweaks-injector ( 76 assets). stamp: (none) -> https://cdn.jsdelivr.net/gh/ranaldsgift/KefinTweaks@latest/|12|full|utils,skinConfigLegacyDefaults,skinConfig,ui,homeScreenConfig2,homeScreen-migration,homeScreen-user-configuration,homeScreenCustomItemsEditor,homeScreenEditorProfiles,homeScreenAdvancedEditor,homeScreenConfigCommunity,studiosCache,libraryCacheUtils,localStorageCache,indexedDBCache,modal,homeScreenPin,userHelper,dataHelper,apiHelper,homescreenBenchmark,moviesCache,seriesCache,peopleCache,libraryCache,websocketHelper,cardBuilder,homeScreenSectionConfigure,sectionHelper,toaster,homeScreenSectionEditor,homeScreen-configuration,statistics,watchlist-configuration,skinManager,homeScreen,watchlist,search,headerTabs,customMenuLinks,games,infiniteScroll,removeContinue,subtitleSearch,breadcrumbs,playlist,flattenSingleSeasonShows,seriesInfo,versionPreferences,collections,search-configuration,seriesEpisodes-configuration,seriesInfo-configuration,versionPreferences-configuration,customMenuLinks-configuration,thumbnailScrubber-configuration,watchTogether-configuration,skinManager-configuration,userManager-configuration
+[kefin-home-desktop] [log] [KefinTweaks Injector] Baked KefinTweaks-injector synced to stamp: https://cdn.jsdelivr.net/gh/ranaldsgift/KefinTweaks@latest/|12|full|utils,skinConfigLegacyDefaults,skinConfig,ui,homeScreenConfig2,homeScreen-migration,homeScreen-user-configuration,homeScreenCustomItemsEditor,homeScreenEditorProfiles,homeScreenAdvancedEditor,homeScreenConfigCommunity,studiosCache,libraryCacheUtils,localStorageCache,indexedDBCache,modal,homeScreenPin,userHelper,dataHelper,apiHelper,homescreenBenchmark,moviesCache,seriesCache,peopleCache,libraryCache,websocketHelper,cardBuilder,homeScreenSectionConfigure,sectionHelper,toaster,homeScreenSectionEditor,homeScreen-configuration,statistics,watchlist-configuration,skinManager,homeScreen,watchlist,search,headerTabs,customMenuLinks,games,infiniteScroll,removeContinue,subtitleSearch,breadcrumbs,playlist,flattenSingleSeasonShows,seriesInfo,versionPreferences,collections,search-configuration,seriesEpisodes-configuration,seriesInfo-configuration,versionPreferences-configuration,customMenuLinks-configuration,thumbnailScrubber-configuration,watchTogether-configuration,skinManager-configuration,userManager-configuration
+[kefin-home-desktop] [log] [KefinTweaks LocalStorageCache] Cached data for userDisplayPreferences: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks User HomeScreen Config] kefinTweaks homeScreen saved
+[kefin-home-desktop] [log] [KefinTweaks User HomeScreen Config] Persisted Kefin enable flags from native homesectionN
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Views
+[kefin-home-desktop] [log] [KefinTweaks User HomeScreen Config] Synced Jellyfin homesectionN from Kefin homeScreen: [smalllibrarytiles, resume, resumeaudio, resumebook, livetv, nextup]
+[kefin-home-desktop] [log] [KefinTweaks LocalStorageCache] Cached data for userDisplayPreferences: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks User HomeScreen Config] Persisted Jellyfin homesectionN from Kefin homeScreen
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Rendering Standard/Seasonal Sections (initial render)...
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: my-media (My Media)
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: my-media-small
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: continueWatching (Continue Watching)
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: continueWatchingAndNextUp
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: continueListening (Continue Listening)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: continueReading (Continue Reading)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: liveTv-browse (Live TV)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: liveTv-on-now (On Now)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: nextUp (Next Up)
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-recordings
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-timers
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-programs
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-channels
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-series-on-now
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-movies-on-now
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-sports-on-now
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-news-on-now
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-kids-on-now
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: recentlyReleased.movies (Recently Released Movies)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: recentlyReleased.episodes (Recently Aired Episodes)
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: suggested-jellyfin-clients
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: seasonal.christmas.christmas-movies (Christmas Movies)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: seasonal.christmas.christmas-episodes (Christmas Episodes)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: upcoming (Coming Soon)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: imdbTop250 (IMDb Top 250)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: watchlist (Watchlist)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: popularTVStudios (Popular TV Studios)
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: popularMovieStudios (Popular Movie Studios)
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: popularStudios
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: watchAgain (Watch Again)
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: resumePlaylists
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: completeCollections
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: playlists
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: collections
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-story-origins
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-core-concepts
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-crime-stories
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-character-perspective
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-settings
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-tone-style
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-themes-topics
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section liveTv-browse (static items) loaded for rendering in time: 3.60ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section my-media progressive stub in 5.00ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section continueWatching progressive stub in 4.90ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section continueListening progressive stub in 4.80ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section continueReading progressive stub in 4.90ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section liveTv-on-now progressive stub in 4.50ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section nextUp progressive stub in 4.30ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section recentlyReleased.movies progressive stub in 4.20ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section recentlyReleased.episodes progressive stub in 4.30ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section seasonal.christmas.christmas-movies progressive stub in 4.00ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section seasonal.christmas.christmas-episodes progressive stub in 3.90ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section upcoming progressive stub in 4.00ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section watchlist progressive stub in 3.90ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section popularTVStudios progressive stub in 3.80ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section popularMovieStudios progressive stub in 3.90ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Section watchAgain progressive stub in 3.70ms
+[kefin-home-desktop] [log] Section promise initialization time: 2.80ms
+[kefin-home-desktop] [log] Section my-media progressive initialization time: 1.80ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.20ms
+[kefin-home-desktop] [log] Section continueWatching progressive initialization time: 0.40ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section continueListening progressive initialization time: 0.40ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section continueReading progressive initialization time: 0.30ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section liveTv-browse progressive initialization time: 2.10ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.10ms
+[kefin-home-desktop] [log] Section liveTv-on-now progressive initialization time: 0.40ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section nextUp progressive initialization time: 0.40ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section recentlyReleased.movies progressive initialization time: 0.40ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section recentlyReleased.episodes progressive initialization time: 0.40ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section seasonal.christmas.christmas-movies progressive initialization time: 0.50ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section seasonal.christmas.christmas-episodes progressive initialization time: 0.40ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section upcoming progressive initialization time: 0.40ms
+[kefin-home-desktop] [log] [KefinTweaks SectionHelper] Skipping section imdbTop250: dependent library cache not complete
+[kefin-home-desktop] [log] Section promise initialization time: 6.50ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section watchlist progressive initialization time: 0.50ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section popularTVStudios progressive initialization time: 0.20ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section popularMovieStudios progressive initialization time: 0.20ms
+[kefin-home-desktop] [log] Section promise initialization time: 0.00ms
+[kefin-home-desktop] [log] Section watchAgain progressive initialization time: 0.50ms
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Skin application verification passed
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Skin application verified successfully
+[kefin-home-desktop] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 22)
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] SkinManager handlers registered
+[kefin-home-desktop] [log] [KefinTweaks SkinManager] Appearance menu link registered (topNavigation: right)
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: my-media, hasObserver: false, pendingCount: 1}
+[kefin-home-desktop] [log] Section 0 progressive initialization time: 0.50ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: continueWatching, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 1 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: continueListening, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 2 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: continueReading, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 3 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: liveTv-on-now, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 5 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: nextUp, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 6 progressive initialization time: 0.20ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: recentlyReleased.movies, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 7 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: recentlyReleased.episodes, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 8 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: seasonal.christmas.christmas-movies, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 9 progressive initialization time: 0.00ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: seasonal.christmas.christmas-episodes, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 10 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: upcoming, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 11 progressive initialization time: 0.00ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: watchlist, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 12 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: popularTVStudios, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 13 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: popularMovieStudios, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 14 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: watchAgain, hasObserver: true, pendingCount: 1}
+[kefin-home-desktop] [log] Section 15 progressive initialization time: 0.10ms
+[kefin-home-desktop] [log] Render progressive sections initialization time: 137.50ms
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Initializing Discovery Sections...
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] Fetching user display preferences
+[kefin-home-desktop] [log] [KefinTweaks LocalStorageCache] Cached data for userDisplayPreferences: object items (TTL: 24h)
+[kefin-home-desktop] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Views
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/UserViews?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Recursive=false&SortBy=Default&EnableTotalRecordCount=false...
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Created discovery loading indicator as last child of sections container
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen3] Chevron Discover More enabled for discovery (scroll-again at bottom / TV Enter).
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/UserViews?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Recursive=false&SortBy=Default&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Video&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Video&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks RemoveContinue] Added remove continue watching button for item a1c664bc06aa1c33049883b9ba202822
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] Cached data for URL: http://localhost:8096/Genres?IncludeItemTypes=Movie
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] Synced movie genres: 0 items
+[kefin-home-desktop] [debug] [bitratetest] 524288 bytes loaded (500000 requested) in 0.0024000000000232832 seconds -> 1747626667 bps
+[kefin-home-desktop] [debug] [bitratetest] 1048576 bytes loaded (1000000 requested) in 0.004699999999953434 seconds -> 1784810213 bps
+[kefin-home-desktop] [debug] [bitratetest] 4194304 bytes loaded (3000000 requested) in 0.014300000000046567 seconds -> 2346463776 bps
+[kefin-home-desktop] [debug] [bitratetest] bitrate detected as 1566.43 Mbps
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder][LiveSync] LibraryChanged received {deliveryMode: subscribe, messageType: LibraryChanged, dataKeys: Array(7), itemsUpdatedType: array, itemsUpdatedCount: 2}
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder][LiveSync] Queued item ids {source: LibraryChanged.ItemsUpdated, incoming: Array(2), pendingSizeBefore: 0, pendingSizeAfter: 2, debounceMs: 750}
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder][LiveSync] Flush start {pendingIds: Array(2)}
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder][LiveSync] Visible card matches {e9d5075a555c1cbc394eec4cef295274: 0, 1071671e7bffa0532e930debee501d2e: 0}
+[kefin-home-desktop] [log] [KefinTweaks CardBuilder][LiveSync] No on-page cards for updated ids — skipping fetch
+[kefin-home-desktop] KefinTweaks has drawn its rows
+[kefin-home-desktop] CHECK ok   the On This Day rows are on the home screen
+[kefin-home-desktop] layout {
+ "container": true,
+ "scriptTag": true,
+ "scriptRan": true,
+ "layoutClasses": "layout-desktop",
+ "finePointer": true,
+ "children": [
+  " |  | order=0 | display=block | h=0 | y=63 | ",
+  "verticalSection section0 emby-scroller-container |  | order=0 | display=none | h=0 | y=0 | My Media",
+  "verticalSection section1 emby-scroller-container |  | order=0 | display=none | h=0 | y=0 | Continue Watching",
+  "verticalSection section2 hide emby-scroller-container |  | order=0 | display=none | h=0 | y=0 | Continue Listening",
+  "verticalSection section3 hide emby-scroller-container |  | order=0 | display=none | h=0 | y=0 | Continue Reading",
+  "verticalSection section4 |  | order=0 | display=none | h=0 | y=0 | ",
+  "verticalSection section5 hide emby-scroller-container |  | order=0 | display=none | h=0 | y=0 | Next Up",
+  "section6 |  | order=0 | display=none | h=0 | y=0 | Recently Added in Family Tapes",
+  "verticalSection section7 |  | order=0 | display=none | h=0 | y=0 | ",
+  "verticalSection section8 |  | order=0 | display=none | h=0 | y=0 | ",
+  "verticalSection section9 |  | order=0 | display=none | h=0 | y=0 | ",
+  "verticalSection emby-scroller-container custom-scroller-cont | my-media | order=5 | display=block | h=291 | y=78 | My Media",
+  "verticalSection emby-scroller-container custom-scroller-cont | continueWatching | order=10 | display=block | h=309 | y=384 | Continue Watching",
+  "onThisDaySection |  | order=10 | display=block | h=994 | y=708 | On This Day · TV Shows",
+  "verticalSection emby-scroller-container custom-scroller-cont | continueListening | order=12 | display=block | h=301 | y=1717 | Continue Listening",
+  "verticalSection emby-scroller-container custom-scroller-cont | continueReading | order=13 | display=block | h=388 | y=2033 | Continue Reading",
+  "verticalSection emby-scroller-container custom-scroller-cont | liveTv-browse | order=14 | display=block | h=120 | y=2436 | Live TV",
+  "verticalSection emby-scroller-container custom-scroller-cont | liveTv-on-now | order=15 | display=block | h=305 | y=2586 | On Now",
+  "verticalSection emby-scroller-container custom-scroller-cont | nextUp | order=16 | display=block | h=305 | y=2905 | Next Up",
+  "verticalSection emby-scroller-container custom-scroller-cont | recentlyReleased.movies | order=40 | display=block | h=407 | y=3225 | Recently Released Movies",
+  "verticalSection emby-scroller-container custom-scroller-cont | recentlyReleased.episodes | order=41 | display=block | h=324 | y=3647 | Recently Aired Episodes",
+  "spotlight-section padded-left skeleton-section | seasonal.christmas.christmas-movies | order=50 | display=block | h=362 | y=4015 | ",
+  "verticalSection emby-scroller-container custom-scroller-cont | seasonal.christmas.christmas-episodes | order=51 | display=block | h=305 | y=4422 | Christmas Episodes",
+  "verticalSection emby-scroller-container custom-scroller-cont | upcoming | order=60 | display=block | h=324 | y=4741 | Coming Soon",
+  "verticalSection emby-scroller-container custom-scroller-cont | watchlist | order=71 | display=block | h=388 | y=5080 | Watchlist",
+  "verticalSection emby-scroller-container custom-scroller-cont | popularTVStudios | order=72 | display=block | h=261 | y=5483 | Popular TV Studios",
+  "verticalSection emby-scroller-container custom-scroller-cont | popularMovieStudios | order=72 | display=block | h=261 | y=5759 | Popular Movie Studios",
+  "verticalSection emby-scroller-container custom-scroller-cont | watchAgain | order=73 | display=block | h=305 | y=6036 | Watch Again",
+  "discovery-loading-indicator |  | order=999999999 | display=flex | h=87 | y=6355 | "
+ ]
+}
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Audio&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Audio&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Book&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Book&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/LiveTv/Programs/Recommended?UserId=8426ed27d903417291eb988dfc99f15f&Fields=ChannelInfo%2CPrimaryImageAspectRatio&IsAiring=true&Limit=20&ImageTypeLimit=1&EnableTotalRecordCount=false...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/LiveTv/Programs/Recommended?UserId=8426ed27d903417291eb988dfc99f15f&Fields=ChannelInfo%2CPrimaryImageAspectRatio&IsAiring=true&Limit=20&ImageTypeLimit=1&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Shows/NextUp?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2CPath%2CMediaSourceCount&Limit=24&EnableResumable=false&ImageTypeLimit=1&EnableTotalRecordCount=false&NextUpDateCutoff=2025-12-30&EnableRewatching=false...
+[kefin-home-desktop] home {"topToBottom":["My Media","Continue Watching","[On This Day]","Live TV","Next Up","Recently Released Movies","Recently Aired Episodes",""],"above":"Continue Watching","below":"Live TV","rows":[{"title":"On This Day · TV Shows","cards":2,"more":0,"arrowsShown":0,"arrowsInPlace":false,"leftOff":true,"rightOff":true,"scrollbar":false,"at":0},{"title":"On This Day · Movies","cards":1,"more":0,"arrowsShown":0,"arrowsInPlace":false,"leftOff":true,"rightOff":true,"scrollbar":false,"at":0},{"title":"On This Day · Home Videos","cards":7,"more":946,"arrowsShown":2,"arrowsInPlace":true,"leftOff":true,"rightOff":false,"scrollbar":false,"at":0}],"othersWithArrows":["My Media","Live TV","Next Up","Recently Released Movies","Recently Aired Episodes","Christmas Episodes","Coming Soon","Watchlist","Popular TV Studios","Popular Movie Studios","Watch Again"],"othersWithScrollbar":[]}
+[kefin-home-desktop] CHECK ok   the rows come straight after Continue Watching (above them: "Continue Watching"; top to bottom: My Media > Continue Watching > [On This Day] > Live TV > Next Up > Recently Released Movies > Recently Aired Episodes > )
+[kefin-home-desktop] CHECK ok   no On This Day row shows a scrollbar
+[kefin-home-desktop] CHECK ok   "On This Day · Home Videos" has both arrows, with the left one off at the start ({"title":"On This Day · Home Videos","cards":7,"more":946,"arrowsShown":2,"arrowsInPlace":true,"leftOff":true,"rightOff":false,"scrollbar":false,"at":0})
+[kefin-home-desktop] CHECK ok   the arrows sit at the top right of the row, level with its title
+[kefin-home-desktop] CHECK ok   rows that fit on screen have no arrows
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Shows/NextUp?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2CPath%2CMediaSourceCount&Limit=24&EnableResumable=false&ImageTypeLimit=1&EnableTotalRecordCount=false&NextUpDateCutoff=2025-12-30&EnableRewatching=false: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PremiereDate&IncludeItemTypes=Movie&SortBy=PremiereDate&SortOrder=Descending&Limit=16&MinPremiereDate=2026-11-30&MaxPremiereDate=2026-12-30...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PremiereDate&IncludeItemTypes=Movie&SortBy=PremiereDate&SortOrder=Descending&Limit=16&MinPremiereDate=2026-11-30&MaxPremiereDate=2026-12-30: object items (TTL: 1h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Episode&IsMissing=false&SortBy=PremiereDate&SortOrder=Descending&Limit=100&MinPremiereDate=2026-12-23&MaxPremiereDate=2026-12-30...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Episode&IsMissing=false&SortBy=PremiereDate&SortOrder=Descending&Limit=100&MinPremiereDate=2026-12-23&MaxPremiereDate=2026-12-30: object items (TTL: 1h)
+[kefin-home-desktop] CHECK ok   the right arrow moves the row along (now at 946 of 946) and turns the left arrow on
+[kefin-home-desktop] CHECK ok   at the far end the right arrow turns off (at 946 of 946, right arrow off: true)
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen Migration] No legacy homeScreen config found, skipping migration
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] Cached data for URL: http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen Config] Created browse-by-studio with 0 matched studios
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen Config] Library-based sections synced successfully
+[kefin-home-desktop] [log] [KefinTweaks Utils] Built KefinTweaks-injector (76 assets, major=12)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] Cached data for URL: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&ImageTypeLimit=1&E
+[kefin-home-desktop] [log] [KefinTweaks Watchlist] Loaded watchlist liked Id cache: 0 items
+[kefin-home-desktop] [log] [KefinTweaks Utils] Successfully saved config (+ injector preload) to JS Injector plugin
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen Config] Configuration saved to JS Injector
+[kefin-home-desktop] [log] [KefinTweaks HomeScreen Config] KefinTweaks default home sections synced on startup {libraryChanges: true, addedDefaults: false, prunedOrphans: false, defaultSyncChanges: false, seasonalThemeChanges: false}
+[kefin-home-desktop] CHECK ok   the left arrow goes back to the start (at 0)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount%2CPeople%2CGenres%2CParentBackdropImageTags%2CStudios&Tags=christmas&IncludeItemTypes=Movie&SortBy=Random&Limit=20...
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&SearchTerm=christmas&IncludeItemTypes=Episode&SortBy=Random&Limit=20...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount%2CPeople%2CGenres%2CParentBackdropImageTags%2CStudios&Tags=christmas&IncludeItemTypes=Movie&SortBy=Random&Limit=20: object items (TTL: 1h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Shows/Upcoming?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Limit=48&EnableTotalRecordCount=false...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&SearchTerm=christmas&IncludeItemTypes=Episode&SortBy=Random&Limit=20: object items (TTL: 1h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Filters=Likes&SortBy=DateCreated&SortOrder=Descending&Limit=20...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Shows/Upcoming?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Limit=48&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Filters=Likes&SortBy=DateCreated&SortOrder=Descending&Limit=20: object items (TTL: 24h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Series&SortBy=ChildCount&SortOrder=Descending&EnableTotalRecordCount=false...
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Movie&SortBy=ChildCount&SortOrder=Descending&EnableTotalRecordCount=false...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Series&SortBy=ChildCount&SortOrder=Descending&EnableTotalRecordCount=false: object items (TTL: 168h)
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-desktop] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Filters=IsPlayed&IncludeItemTypes=Movie&SortBy=Random&Limit=20...
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Movie&SortBy=ChildCount&SortOrder=Descending&EnableTotalRecordCount=false: object items (TTL: 168h)
+[kefin-home-desktop] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Filters=IsPlayed&IncludeItemTypes=Movie&SortBy=Random&Limit=20: object items (TTL: 1h)
+[kefin-home-desktop] [log] [KefinTweaks RemoveContinue] Added remove continue watching button for item a1c664bc06aa1c33049883b9ba202822
+[kefin-home-desktop] [log] [KefinTweaks RemoveContinue] Added remove continue watching button for item a1c664bc06aa1c33049883b9ba202822
+[kefin-home-nomouse] [debug] [dateFnsLocale] updating date-fns locale en-us
+[kefin-home-nomouse] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[kefin-home-nomouse] [debug] [viewContainer] resetting view cache
+[kefin-home-nomouse] [debug] [LayoutManager] using layout mode modern
+[kefin-home-nomouse] [debug] [LayoutManager] using legacy layout mode desktop
+[kefin-home-nomouse] [log] Stored JSON credentials: {}
+[kefin-home-nomouse] [log] Begin ConnectionManager constructor
+[kefin-home-nomouse] [info] [jellyfin-web]
+version: 12.0.0
+commit: 
+build: 12.0
+[kefin-home-nomouse] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[kefin-home-nomouse] [debug] [appRouter] path did not change, resolving promise
+[kefin-home-nomouse] [debug] URL candidates: [http://localhost:8096]
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Initializing
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Installed History API view bridge (pushState/replaceState/popstate/hashchange)
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Stored original Emby.Page.onViewShow
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Hooked into Emby.Page.onViewShow
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 1)
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Navigation chrome handler installed (active-page + custom pages + fallback)
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Available at window.KefinTweaksUtils
+[kefin-home-nomouse] [log] [KefinTweaks Legacy Skin Defaults] Canonical defaults (v0.3.5) loaded. Available at window.KefinTweaksLegacySkinDefaults
+[kefin-home-nomouse] [log] [KefinTweaks SkinConfig] Default skin configuration loaded. Available at window.KefinTweaksDefaultSkinsConfig
+[kefin-home-nomouse] [log] [KefinTweaks UI] UI utilities loaded
+[kefin-home-nomouse] [log] [KefinTweaks UI] Available at window.KefinTweaksUI
+[kefin-home-nomouse] [log] [KefinTweaks HomeConfig2] Configuration loaded
+[kefin-home-nomouse] [debug] creating ApiClient singleton
+[kefin-home-nomouse] [debug] ApiClient serverAddress: http://localhost:8096
+[kefin-home-nomouse] [debug] ApiClient appName: Jellyfin%20Web
+[kefin-home-nomouse] [debug] ApiClient appVersion: 12.0.0
+[kefin-home-nomouse] [debug] ApiClient deviceName: Chrome
+[kefin-home-nomouse] [debug] ApiClient deviceId: TW96aWxsYS81LjAgKFgxMTsgTGludXggeDg2XzY0KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBIZWFkbGVzc0Nocm9tZS8xNjEuMC44MjE5LjQgU2FmYXJpLzUzNy4zNnwxNzk4NjUyMjE5MzA4
+[kefin-home-nomouse] [debug] loaded ApiClient singleton
+[kefin-home-nomouse] [debug] [autoCast] initializing connection listener
+[kefin-home-nomouse] [log] [KefinTweaks Injector] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks Injector] Injector script loaded. Available at window.KefinTweaks
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen Migration] HomeScreen migration module loaded
+[kefin-home-nomouse] [debug] using default fonts
+[kefin-home-nomouse] [startGroupCollapsed] loading installed plugins
+[kefin-home-nomouse] [dir] e
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): playAccessValidation/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): experimentalWarnings/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): htmlAudioPlayer/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): htmlVideoPlayer/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): photoPlayer/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): comicsPlayer/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): bookPlayer/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): youtubePlayer/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): backdropScreensaver/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): pdfPlayer/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): logoScreensaver/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): sessionPlayer/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): chromecastPlayer/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): stillWatching/plugin
+[kefin-home-nomouse] [debug] Loading plugin (via dynamic import): syncPlay/plugin
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 2)
+[kefin-home-nomouse] [log] [KefinTweaks User HomeScreen Config] Registered preferences page handler
+[kefin-home-nomouse] [log] [KefinTweaks User HomeScreen Config] User Home Screen Configuration loaded
+[kefin-home-nomouse] [log] [KefinTweaks StudiosCache] Module loaded
+[kefin-home-nomouse] [log] [KefinTweaks LocalStorageCache] LocalStorageCache manager loaded
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] IndexedDBCache instance created
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] IndexedDBCache manager loaded
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Shared body observer started
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreenPin] Module loaded
+[kefin-home-nomouse] [log] [KefinTweaks UserHelper] Module loaded and available at window.userHelper
+[kefin-home-nomouse] [log] [KefinTweaks DataHelper] Module loaded and available at window.dataHelper
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] Module loaded and available at window.apiHelper
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 3)
+[kefin-home-nomouse] [log] [KefinHomeScreenBenchmark] loaded
+[kefin-home-nomouse] [log] [KefinTweaks Movies Cache] Module loaded
+[kefin-home-nomouse] [log] [KefinTweaks Series Cache] Module loaded
+[kefin-home-nomouse] [log] [KefinTweaks PeopleCache] Module loaded
+[kefin-home-nomouse] [log] [KefinTweaks LibraryCache] Module loaded
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] Module loaded and available at window.cardBuilder
+[kefin-home-nomouse] [log] [KefinTweaks HomeSectionConfigure] Module loaded
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] sectionHelper ready
+[kefin-home-nomouse] [log] [KefinTweaks Toaster] Initializing
+[kefin-home-nomouse] [log] [KefinTweaks Toaster] Initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks Toaster] Available at window.KefinTweaksToaster
+[kefin-home-nomouse] [log] [KefinTweaks Section Editor] Home Screen Section Editor loaded
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen Config] Home Screen Configuration UI loaded
+[kefin-home-nomouse] [log] [KefinTweaks Statistics] Module loaded
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Waiting for home sections via waitForElement
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 4)
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 5)
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Custom watchlist icon CSS added
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 6)
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Watchlist functionality initialized
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Registering item detail page handler with KefinTweaksUtils
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 7)
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Item detail page handler initialized via KefinTweaksUtils
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks Search] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks Search] Registering search page handler with KefinTweaksUtils
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 8)
+[kefin-home-nomouse] [log] [KefinTweaks Search] Search hook initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks Search] Initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 9)
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] Registered onViewPage handler for syncActiveTabState
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] Header tabs functionality initialized
+[kefin-home-nomouse] [log] [KefinTweaks CustomMenuLinks] Script loaded - JS Injector mode
+[kefin-home-nomouse] [log] [KefinTweaks CustomMenuLinks] Utils available, initializing custom menu links
+[kefin-home-nomouse] [log] [KefinTweaks CustomMenuLinks] No custom menu links configured
+[kefin-home-nomouse] [log] [KefinTweaks CustomMenuLinks] Custom menu links functionality initialized
+[kefin-home-nomouse] [log] [KefinTweaks Games] Script loaded
+[kefin-home-nomouse] [warning] [KefinTweaks Games] kefinTweaksRoot not configured; cannot register Games pages
+[kefin-home-nomouse] [log] [KefinTweaks InfiniteScroll] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 10)
+[kefin-home-nomouse] [log] [KefinTweaks InfiniteScroll] No hash matches found for: 
+[kefin-home-nomouse] [log] [KefinTweaks InfiniteScroll] No hash matches found for: 
+[kefin-home-nomouse] [log] [KefinTweaks InfiniteScroll] Initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks RemoveContinue] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks RemoveContinue] Initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks SubtitleSearch] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks SubtitleSearch] Initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks Breadcrumbs] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks Breadcrumbs] Initializing breadcrumbs...
+[kefin-home-nomouse] [log] [KefinTweaks Breadcrumbs] Registering breadcrumb handler with KefinTweaksUtils
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 11)
+[kefin-home-nomouse] [log] [KefinTweaks Breadcrumbs] Breadcrumbs initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks Playlist] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks Playlist] Registering playlist handler with KefinTweaksUtils
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 12)
+[kefin-home-nomouse] [log] [KefinTweaks Playlist] Playlist hook initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks Playlist] Module loaded and ready
+[kefin-home-nomouse] [log] [KefinTweaks SeriesEpisodes] Registering series episodes handler with KefinTweaksUtils
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 13)
+[kefin-home-nomouse] [log] [KefinTweaks SeriesEpisodes] Series episodes hook initialized
+[kefin-home-nomouse] [log] [KefinTweaks SeriesEpisodes] Script loaded successfully
+[kefin-home-nomouse] [log] [KefinTweaks SeriesInfo] Registering series info handler with KefinTweaksUtils
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 14)
+[kefin-home-nomouse] [log] [KefinTweaks SeriesInfo] Series info hook initialized
+[kefin-home-nomouse] [log] [KefinTweaks SeriesInfo] Module loaded and ready
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 15)
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 16)
+[kefin-home-nomouse] [log] [KefinTweaks VersionPreferences] Initialized
+[kefin-home-nomouse] [log] [KefinTweaks Collections] Registering collections handler with KefinTweaksUtils
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 17)
+[kefin-home-nomouse] [log] [KefinTweaks Collections] Collections hook initialized
+[kefin-home-nomouse] [log] [KefinTweaks Collections] Script loaded successfully
+[kefin-home-nomouse] [log] [KefinTweaks Search Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks SeriesEpisodes Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks SeriesInfo Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks VersionPreferences Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks CustomMenuLinks Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks ThumbnailScrubber Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks WatchTogether Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks UserManager Config] Script loaded
+[kefin-home-nomouse] [log] [KefinTweaks Configuration] Initializing...
+[kefin-home-nomouse] [log] [KefinTweaks Configuration] Script loaded
+[kefin-home-nomouse] [debug] SyncPlay WrapperFactory setDefaultWrapper: default
+[kefin-home-nomouse] [debug] SyncPlay WrapperFactory registerWrapper: htmlvideoplayer
+[kefin-home-nomouse] [debug] SyncPlay WrapperFactory registerWrapper: htmlaudioplayer
+[kefin-home-nomouse] [debug] finished loading plugins
+[kefin-home-nomouse] [endGroup] loading installed plugins
+[kefin-home-nomouse] [debug] [RouterHistory] history update {historyAction: POP, location: Object, matches: Array(3), initialized: true, navigation: Object}
+[kefin-home-nomouse] [debug] [appRouter] path did not change, resolving promise
+[kefin-home-nomouse] [info] [ApiProvider] Could not get current user undefined
+[kefin-home-nomouse] [log] serviceWorker registered
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Loaded 0 themes from admin config
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Loading selected skin: Jellyfin Default
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] No default color scheme for skin 'Jellyfin Default', removing CSS
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] SkinManager initializing...
+[kefin-home-nomouse] [log] [KefinTweaks InfiniteScroll] No hash matches found for: 
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/System/Info/Public
+[kefin-home-nomouse] [debug] [RouterHistory] history update {historyAction: REPLACE, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] onViewPage handler triggered for view: home
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Initializing Home Screen v3...
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Home sections container not found
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Waiting for home sections via waitForElement
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Seasonal background and animations are disabled
+[kefin-home-nomouse] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] Added click listeners to 2 buttons
+[kefin-home-nomouse] [log] Begin connect
+[kefin-home-nomouse] [debug] [ConnectionManager] Begin getAvailableServers
+[kefin-home-nomouse] [log] Begin connectToServers, with 1 servers
+[kefin-home-nomouse] [debug] [ConnectionManager] begin connectToServer
+[kefin-home-nomouse] [info] [ConnectionManager] tryReconnect addresses [http://localhost:8096]
+[kefin-home-nomouse] [log] getTryConnectPromise http://localhost:8096
+[kefin-home-nomouse] [debug] requesting url: http://localhost:8096/System/Info/Public
+[kefin-home-nomouse] [debug] fetchWithTimeout: timeoutMs: 20000, url: http://localhost:8096/System/Info/Public
+[kefin-home-nomouse] [debug] fetchWithTimeout: succeeded connecting to url: http://localhost:8096/System/Info/Public
+[kefin-home-nomouse] [debug] response status: 200, url: http://localhost:8096/System/Info/Public
+[kefin-home-nomouse] [log] Reconnect succeeded to http://localhost:8096
+[kefin-home-nomouse] [log] returning instance from getOrAddApiClient
+[kefin-home-nomouse] [log] Setting server address to http://localhost:8096
+[kefin-home-nomouse] [log] resolving connectToServers with result.State: ServerSignIn
+[kefin-home-nomouse] [debug] [ConnectionRequired] connection state ServerSignIn
+[kefin-home-nomouse] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[kefin-home-nomouse] [debug] [ConnectionRequired] not logged in, redirecting to login page {pathname: /home, search: , hash: , state: null, key: 3bppaw6l}
+[kefin-home-nomouse] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] onViewPage handler triggered for view: login
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] Added click listeners to 2 buttons
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Initializing Home Screen v3...
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Home sections container not found
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Waiting for home sections via waitForElement
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Seasonal background and animations are disabled
+[kefin-home-nomouse] [debug] [ConnectionRequired] connection state undefined
+[kefin-home-nomouse] [debug] [ViewManagerPage] loading view [%s] session/login/index.html
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Skin application verification passed
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Skin application verified successfully
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 18)
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 19)
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] SkinManager handlers registered
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Appearance menu link registered (topNavigation: right)
+[kefin-home-nomouse] [log] returning instance from getOrAddApiClient
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/QuickConnect/Enabled
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/users/public
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Branding/Configuration
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] onViewPage handler triggered for view: login
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] Added click listeners to 2 buttons
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Initializing Home Screen v3...
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Home sections container not found
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Waiting for home sections via waitForElement
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Seasonal background and animations are disabled
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Skin 'Jamfin' is not supported for server version 12
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Skin 'Finity' is not supported for server version 12
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Skin 'JellySkin' is not supported for server version 12
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Filtered skins by server version: 25 -> 22 (removed 3 incompatible skins)
+[kefin-home-nomouse] [log] [KefinTweaks SkinManager] Loaded 22 enabled skins (25 enabled, 0 disabled). Merged config available at window.KefinTweaksSkinConfig
+[kefin-home-nomouse] [error] WebSocket connection to 'ws://localhost:8096/socket' failed: Error during WebSocket handshake: Unexpected response code: 403
+[kefin-home-nomouse] [log] [KefinTweaks Startup] Timeout waiting for user login
+[kefin-home-nomouse] [log] [KefinTweaks Injector] Starting KefinTweaks initialization...
+[kefin-home-nomouse] [log] returning instance from getOrAddApiClient
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/authenticatebyname
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Sessions/Capabilities/Full
+[kefin-home-nomouse] [log] returning instance from getOrAddApiClient
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] waitForLogin: logged in
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Items
+[kefin-home-nomouse] [log] [KefinTweaks WebSocketHelper] Registered listener for message type: UserDataChanged (1 total) {deliveryMode: pending, canSubscribe: true}
+[kefin-home-nomouse] [log] [KefinTweaks WebSocketHelper] Subscribed via ApiClient.subscribe for UserDataChanged
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] Listening for UserDataChanged to sync card resume attributes
+[kefin-home-nomouse] [log] [KefinTweaks WebSocketHelper] Registered listener for message type: LibraryChanged (1 total) {deliveryMode: subscribe, canSubscribe: true}
+[kefin-home-nomouse] [log] [KefinTweaks WebSocketHelper] Subscribed via ApiClient.subscribe for LibraryChanged
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder][LiveSync] Listening for LibraryChanged to sync visible card metadata {deliveryMode: subscribe}
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder][LiveSync] Editor-close live sync observer started
+[kefin-home-nomouse] [log] [KefinTweaks WebSocketHelper] Registered listener for message type: UserDataChanged (2 total) {deliveryMode: subscribe, canSubscribe: true}
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Playback and watch status monitoring initialized via WebSocket
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] Fetching user display preferences
+[kefin-home-nomouse] [debug] [autocast] no active cast player
+[kefin-home-nomouse] [debug] [dateFnsLocale] updating date-fns locale en-us
+[kefin-home-nomouse] [debug] [dateFnsLocale] mapped to date-fns locale en-US
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f
+[kefin-home-nomouse] [warning] Not initializing chromecast: chrome object is missing
+[kefin-home-nomouse] [debug] [RouterHistory] history update {historyAction: PUSH, location: Object, matches: Array(4), initialized: true, navigation: Object}
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] onViewPage handler triggered for view: home
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Initializing Home Screen v3...
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Home sections container not found
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Waiting for home sections via waitForElement
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Seasonal background and animations are disabled
+[kefin-home-nomouse] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[kefin-home-nomouse] [debug] [ConnectionRequired] connection state undefined
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f
+[kefin-home-nomouse] [warning] [KefinTweaks Utils] CustomTabs plugin not found.
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered custom page: #/watchlist ("Watchlist")
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Registered custom page Watchlist
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Adding custom menu link for Watchlist
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Added Watchlist menu link (#/watchlist)
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 20)
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Registered onViewPage handler for Watchlist
+[kefin-home-nomouse] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] Added click listeners to 2 buttons
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] onViewPage handler triggered for view: home
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] Sections container is empty, waiting for sections to be rendered
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Initializing Home Screen v3...
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Home sections container not found
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Waiting for home sections via waitForElement
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Seasonal background and animations are disabled
+[kefin-home-nomouse] [log] [KefinTweaks SubtitleSearch] User is admin, has subtitle management permission
+[kefin-home-nomouse] [log] [KefinTweaks SubtitleSearch] User has subtitle management permission, initializing...
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 21)
+[kefin-home-nomouse] [log] [KefinTweaks SubtitleSearch] Subtitle search functionality initialized successfully
+[kefin-home-nomouse] [log] [KefinTweaks LocalStorageCache] Cached data for userDisplayPreferences: object items (TTL: 24h)
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Views
+[kefin-home-nomouse] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[kefin-home-nomouse] [log] [KefinTweaks HeaderTabs] Added click listeners to 2 buttons
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Home sections container appeared; enhancing
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Initializing Home Screen v3...
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Cancelled home sections ready wait
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Seasonal background and animations are disabled
+[kefin-home-nomouse] [log] [KefinTweaks Startup] User is admin
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/JavaScriptInjector/private.js?v=639342490190457105
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Rendering Standard/Seasonal Sections (initial render)...
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: my-media (My Media)
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: my-media-small
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: continueWatching (Continue Watching)
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: continueWatchingAndNextUp
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: browse-by-studio (Browse by Studio)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: continueListening (Continue Listening)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: continueReading (Continue Reading)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: liveTv-browse (Live TV)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: liveTv-on-now (On Now)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: nextUp (Next Up)
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-recordings
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-timers
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-programs
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-channels
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-series-on-now
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-movies-on-now
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-sports-on-now
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-news-on-now
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: liveTv-kids-on-now
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: recentlyReleased.movies (Recently Released Movies)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: recentlyReleased.episodes (Recently Aired Episodes)
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: suggested-jellyfin-clients
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: seasonal.christmas.christmas-movies (Christmas Movies)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: seasonal.christmas.christmas-episodes (Christmas Episodes)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: upcoming (Coming Soon)
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: recently-added-74799252b7d87ae695b625bfcf186983
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: recently-added-f4415c72cc16920fce19d78d636a3ce7
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: recently-added-f137a2dd21bbc1b99aa5c0f6bf02a805
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: recently-added-a656b907eb3a73532e40e44b968d0225
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: imdbTop250 (IMDb Top 250)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: watchlist (Watchlist)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: popularTVStudios (Popular TV Studios)
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: popularMovieStudios (Popular Movie Studios)
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: popularStudios
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Loading Section for Rendering: watchAgain (Watch Again)
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: resumePlaylists
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: completeCollections
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: playlists
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: collections
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: popular-genres-74799252b7d87ae695b625bfcf186983
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: popular-genres-f4415c72cc16920fce19d78d636a3ce7
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: popular-genres-f137a2dd21bbc1b99aa5c0f6bf02a805
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: popular-genres-a656b907eb3a73532e40e44b968d0225
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-story-origins
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-core-concepts
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-crime-stories
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-character-perspective
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-settings
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-tone-style
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Skipping disabled section: thematic-themes-topics
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section liveTv-browse (static items) loaded for rendering in time: 2.50ms
+[kefin-home-nomouse] [warning] [KefinTweaks SectionHelper] Section browse-by-studio has no queries array and no static items
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section my-media progressive stub in 4.00ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section continueWatching progressive stub in 3.70ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section continueListening progressive stub in 3.70ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section continueReading progressive stub in 3.80ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section liveTv-on-now progressive stub in 3.50ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section nextUp progressive stub in 3.60ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section recentlyReleased.movies progressive stub in 3.40ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section recentlyReleased.episodes progressive stub in 3.40ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section seasonal.christmas.christmas-movies progressive stub in 3.40ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section seasonal.christmas.christmas-episodes progressive stub in 3.50ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section upcoming progressive stub in 3.40ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section watchlist progressive stub in 3.30ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section popularTVStudios progressive stub in 3.40ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section popularMovieStudios progressive stub in 3.70ms
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Section watchAgain progressive stub in 3.80ms
+[kefin-home-nomouse] [log] Section promise initialization time: 3.50ms
+[kefin-home-nomouse] [log] Section my-media progressive initialization time: 2.30ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.10ms
+[kefin-home-nomouse] [log] Section continueWatching progressive initialization time: 0.40ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section continueListening progressive initialization time: 0.40ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section continueReading progressive initialization time: 0.50ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section liveTv-browse progressive initialization time: 2.30ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section liveTv-on-now progressive initialization time: 0.30ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section nextUp progressive initialization time: 0.60ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section recentlyReleased.movies progressive initialization time: 0.50ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section recentlyReleased.episodes progressive initialization time: 0.60ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section seasonal.christmas.christmas-movies progressive initialization time: 0.40ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section seasonal.christmas.christmas-episodes progressive initialization time: 0.40ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section upcoming progressive initialization time: 0.50ms
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Successfully added custom menu link: Watchlist
+[kefin-home-nomouse] [log] [KefinTweaks SectionHelper] Skipping section imdbTop250: dependent library cache not complete
+[kefin-home-nomouse] [log] Section promise initialization time: 17.20ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section watchlist progressive initialization time: 0.50ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section popularTVStudios progressive initialization time: 0.30ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section popularMovieStudios progressive initialization time: 0.20ms
+[kefin-home-nomouse] [log] Section promise initialization time: 0.00ms
+[kefin-home-nomouse] [log] Section watchAgain progressive initialization time: 0.40ms
+[kefin-home-nomouse] [log] [KefinTweaks Utils] User is logged in
+[kefin-home-nomouse] [log] [KefinTweaks RemoveContinue] Added remove continue watching button for item a1c664bc06aa1c33049883b9ba202822
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/OnThisDay/Today
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Ids=ad9d0ab75f6e635b3d92315b9fbcc018%2C96d8f75ecccbae7024b3048ca0f5b37c%2Cd279fd5036b7c2437e4b3c2697df9579%2C29355fd6c22c55c98e5102aa415161ae%2C161c2e5b9a777b3d03340f98659fdbb9%2C7c40e5ec0243fcf5b4af11b063805b47%2C064146264ba9adc9ec604459877327fc%2C4aa32c70fce86ed6ef8b3b1f0b0d7339%2C83e53b71d1433c43bb4d6f1e889f3a74%2C2c2c4f54928300dfb6e5c3fabca3dac1&Fields=PrimaryImageAspectRatio&EnableImageTypes=Primary%2CBackdrop%2CThumb&ImageTypeLimit=1
+[kefin-home-nomouse] [log] [KefinTweaks Loader] Module loaded (68 script definitions)
+[kefin-home-nomouse] [log] [KefinTweaks Injector] Jellyfin major version: 12
+[kefin-home-nomouse] [log] [KefinTweaks Injector] Bake already attached; skipping applyAssetsToDocument (stamp= https://cdn.jsdelivr.net/gh/ranaldsgift/KefinTweaks@latest/|12|full|utils,skinConfigLegacyDefaults,skinConfig,ui,homeScreenConfig2,homeScreen-migration,homeScreen-user-configuration,homeScreenCustomItemsEditor,homeScreenEditorProfiles,homeScreenAdvancedEditor,homeScreenConfigCommunity,studiosCache,libraryCacheUtils,localStorageCache,indexedDBCache,modal,homeScreenPin,userHelper,dataHelper,apiHelper,homescreenBenchmark,moviesCache,seriesCache,peopleCache,libraryCache,websocketHelper,cardBuilder,homeScreenSectionConfigure,sectionHelper,toaster,homeScreenSectionEditor,homeScreen-configuration,statistics,watchlist-configuration,skinManager,homeScreen,watchlist,search,headerTabs,customMenuLinks,games,infiniteScroll,removeContinue,subtitleSearch,breadcrumbs,playlist,flattenSingleSeasonShows,seriesInfo,versionPreferences,collections,search-configuration,seriesEpisodes-configuration,seriesInfo-configuration,versionPreferences-configuration,customMenuLinks-configuration,thumbnailScrubber-configuration,watchTogether-configuration,skinManager-configuration,userManager-configuration )
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: my-media, hasObserver: false, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 0 progressive initialization time: 0.50ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: continueWatching, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 1 progressive initialization time: 0.10ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: continueListening, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 2 progressive initialization time: 0.00ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: continueReading, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 3 progressive initialization time: 0.20ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: liveTv-on-now, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 5 progressive initialization time: 0.10ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: nextUp, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 6 progressive initialization time: 0.10ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: recentlyReleased.movies, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 7 progressive initialization time: 0.10ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: recentlyReleased.episodes, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 8 progressive initialization time: 0.10ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: seasonal.christmas.christmas-movies, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 9 progressive initialization time: 0.10ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: seasonal.christmas.christmas-episodes, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 10 progressive initialization time: 0.10ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: upcoming, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 11 progressive initialization time: 0.20ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: watchlist, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 12 progressive initialization time: 0.20ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: popularTVStudios, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 13 progressive initialization time: 0.20ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: popularMovieStudios, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 14 progressive initialization time: 0.00ms
+[kefin-home-nomouse] [log] [KefinTweaks CardBuilder] observeSectionForEnhance {sectionId: watchAgain, hasObserver: true, pendingCount: 1}
+[kefin-home-nomouse] [log] Section 15 progressive initialization time: 0.10ms
+[kefin-home-nomouse] [log] Render progressive sections initialization time: 144.90ms
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Initializing Discovery Sections...
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] Fetching user display preferences
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/UserViews?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Recursive=false&SortBy=Default&EnableTotalRecordCount=false...
+[kefin-home-nomouse] [log] [KefinTweaks LocalStorageCache] Cached data for userDisplayPreferences: object items (TTL: 24h)
+[kefin-home-nomouse] [log] Requesting url without automatic networking: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Views
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Video&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false...
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen Migration] homeScreenConfig already exists, skipping migration
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Registered onViewPage handler (total: 22)
+[kefin-home-nomouse] [log] [KefinTweaks Configuration] Registered onViewPage handler
+[kefin-home-nomouse] [log] [KefinTweaks Utils] Successfully added custom menu link: KefinTweaks
+[kefin-home-nomouse] [log] [KefinTweaks Configuration] Configuration link added to custom menu
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Created discovery loading indicator as last child of sections container
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen3] Chevron Discover More enabled for discovery (scroll-again at bottom / TV Enter).
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/UserViews?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Recursive=false&SortBy=Default&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Video&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-nomouse] [log] [KefinTweaks RemoveContinue] Added remove continue watching button for item a1c664bc06aa1c33049883b9ba202822
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] Cached data for URL: http://localhost:8096/Genres?IncludeItemTypes=Movie
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] Synced movie genres: 0 items
+[kefin-home-nomouse] [debug] [bitratetest] 524288 bytes loaded (500000 requested) in 0.001900000000023283 seconds -> 2207528421 bps
+[kefin-home-nomouse] [debug] [bitratetest] 1048576 bytes loaded (1000000 requested) in 0.0032000000000116414 seconds -> 2621440000 bps
+[kefin-home-nomouse] [debug] [bitratetest] 4194304 bytes loaded (3000000 requested) in 0.012 seconds -> 2796202667 bps
+[kefin-home-nomouse] [debug] [bitratetest] bitrate detected as 1866.67 Mbps
+[kefin-home-nomouse] KefinTweaks has drawn its rows
+[kefin-home-nomouse] CHECK ok   the On This Day rows are on the home screen
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen Migration] homeScreenConfig already exists, skipping migration
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] Cached data for URL: http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f
+[kefin-home-nomouse] [log] [KefinTweaks HomeScreen Config] Library-based sections are in sync with libraries
+[kefin-home-nomouse] layout {
+ "container": true,
+ "scriptTag": true,
+ "scriptRan": true,
+ "layoutClasses": "layout-desktop",
+ "finePointer": false,
+ "children": [
+  " |  | order=0 | display=block | h=0 | y=63 | ",
+  "verticalSection section0 |  | order=0 | display=none | h=0 | y=0 | My Media",
+  "verticalSection section1 |  | order=0 | display=none | h=0 | y=0 | Continue Watching",
+  "verticalSection section2 hide |  | order=0 | display=none | h=0 | y=0 | Continue Listening",
+  "verticalSection section3 hide |  | order=0 | display=none | h=0 | y=0 | Continue Reading",
+  "verticalSection section4 |  | order=0 | display=none | h=0 | y=0 | ",
+  "verticalSection section5 hide |  | order=0 | display=none | h=0 | y=0 | Next Up",
+  "verticalSection section6 |  | order=0 | display=none | h=0 | y=0 | ",
+  "verticalSection section7 |  | order=0 | display=none | h=0 | y=0 | ",
+  "verticalSection section8 |  | order=0 | display=none | h=0 | y=0 | ",
+  "verticalSection section9 |  | order=0 | display=none | h=0 | y=0 | ",
+  "verticalSection emby-scroller-container custom-scroller-cont | my-media | order=5 | display=block | h=291 | y=78 | My Media",
+  "verticalSection emby-scroller-container custom-scroller-cont | continueWatching | order=10 | display=block | h=309 | y=384 | Continue Watching",
+  "onThisDaySection |  | order=10 | display=block | h=994 | y=708 | On This Day · TV Shows",
+  "verticalSection emby-scroller-container custom-scroller-cont | continueListening | order=12 | display=block | h=301 | y=1717 | Continue Listening",
+  "verticalSection emby-scroller-container custom-scroller-cont | continueReading | order=13 | display=block | h=388 | y=2033 | Continue Reading",
+  "verticalSection emby-scroller-container custom-scroller-cont | liveTv-browse | order=14 | display=block | h=120 | y=2436 | Live TV",
+  "verticalSection emby-scroller-container custom-scroller-cont | liveTv-on-now | order=15 | display=block | h=305 | y=2586 | On Now",
+  "verticalSection emby-scroller-container custom-scroller-cont | nextUp | order=16 | display=block | h=305 | y=2905 | Next Up",
+  "verticalSection emby-scroller-container custom-scroller-cont | recentlyReleased.movies | order=40 | display=block | h=407 | y=3225 | Recently Released Movies",
+  "verticalSection emby-scroller-container custom-scroller-cont | recentlyReleased.episodes | order=41 | display=block | h=324 | y=3647 | Recently Aired Episodes",
+  "spotlight-section padded-left skeleton-section | seasonal.christmas.christmas-movies | order=50 | display=block | h=362 | y=4015 | ",
+  "verticalSection emby-scroller-container custom-scroller-cont | seasonal.christmas.christmas-episodes | order=51 | display=block | h=305 | y=4422 | Christmas Episodes",
+  "verticalSection emby-scroller-container custom-scroller-cont | upcoming | order=60 | display=block | h=324 | y=4741 | Coming Soon",
+  "verticalSection emby-scroller-container custom-scroller-cont | watchlist | order=71 | display=block | h=388 | y=5080 | Watchlist",
+  "verticalSection emby-scroller-container custom-scroller-cont | popularTVStudios | order=72 | display=block | h=261 | y=5483 | Popular TV Studios",
+  "verticalSection emby-scroller-container custom-scroller-cont | popularMovieStudios | order=72 | display=block | h=261 | y=5759 | Popular Movie Studios",
+  "verticalSection emby-scroller-container custom-scroller-cont | watchAgain | order=73 | display=block | h=305 | y=6036 | Watch Again",
+  "discovery-loading-indicator |  | order=999999999 | display=flex | h=87 | y=6355 | "
+ ]
+}
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Audio&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Audio&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Book&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/UserItems/Resume?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio&MediaTypes=Book&Limit=12&ImageTypeLimit=1&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/LiveTv/Programs/Recommended?UserId=8426ed27d903417291eb988dfc99f15f&Fields=ChannelInfo%2CPrimaryImageAspectRatio&IsAiring=true&Limit=20&ImageTypeLimit=1&EnableTotalRecordCount=false...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/LiveTv/Programs/Recommended?UserId=8426ed27d903417291eb988dfc99f15f&Fields=ChannelInfo%2CPrimaryImageAspectRatio&IsAiring=true&Limit=20&ImageTypeLimit=1&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-nomouse] home {"topToBottom":["My Media","Continue Watching","[On This Day]","Live TV","Next Up","Recently Released Movies","Recently Aired Episodes",""],"above":"Continue Watching","below":"Live TV","rows":[{"title":"On This Day · TV Shows","cards":2,"more":0,"arrowsShown":0,"arrowsInPlace":false,"leftOff":true,"rightOff":true,"scrollbar":false,"at":0},{"title":"On This Day · Movies","cards":1,"more":0,"arrowsShown":0,"arrowsInPlace":false,"leftOff":true,"rightOff":true,"scrollbar":false,"at":0},{"title":"On This Day · Home Videos","cards":7,"more":946,"arrowsShown":2,"arrowsInPlace":true,"leftOff":true,"rightOff":false,"scrollbar":false,"at":0}],"othersWithArrows":["My Media","Live TV","Next Up","Recently Released Movies","Recently Aired Episodes","Christmas Episodes","Coming Soon","Watchlist","Popular TV Studios","Popular Movie Studios","Watch Again"],"othersWithScrollbar":[]}
+[kefin-home-nomouse] CHECK ok   the rows come straight after Continue Watching (above them: "Continue Watching"; top to bottom: My Media > Continue Watching > [On This Day] > Live TV > Next Up > Recently Released Movies > Recently Aired Episodes > )
+[kefin-home-nomouse] CHECK ok   no On This Day row shows a scrollbar
+[kefin-home-nomouse] CHECK ok   "On This Day · Home Videos" has both arrows, with the left one off at the start ({"title":"On This Day · Home Videos","cards":7,"more":946,"arrowsShown":2,"arrowsInPlace":true,"leftOff":true,"rightOff":false,"scrollbar":false,"at":0})
+[kefin-home-nomouse] CHECK ok   the arrows sit at the top right of the row, level with its title
+[kefin-home-nomouse] CHECK ok   rows that fit on screen have no arrows
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Shows/NextUp?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2CPath%2CMediaSourceCount&Limit=24&EnableResumable=false&ImageTypeLimit=1&EnableTotalRecordCount=false&NextUpDateCutoff=2025-12-30&EnableRewatching=false...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Shows/NextUp?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2CPath%2CMediaSourceCount&Limit=24&EnableResumable=false&ImageTypeLimit=1&EnableTotalRecordCount=false&NextUpDateCutoff=2025-12-30&EnableRewatching=false: object items (TTL: 24h)
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PremiereDate&IncludeItemTypes=Movie&SortBy=PremiereDate&SortOrder=Descending&Limit=16&MinPremiereDate=2026-11-30&MaxPremiereDate=2026-12-30...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PremiereDate&IncludeItemTypes=Movie&SortBy=PremiereDate&SortOrder=Descending&Limit=16&MinPremiereDate=2026-11-30&MaxPremiereDate=2026-12-30: object items (TTL: 1h)
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Episode&IsMissing=false&SortBy=PremiereDate&SortOrder=Descending&Limit=100&MinPremiereDate=2026-12-23&MaxPremiereDate=2026-12-30...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Episode&IsMissing=false&SortBy=PremiereDate&SortOrder=Descending&Limit=100&MinPremiereDate=2026-12-23&MaxPremiereDate=2026-12-30: object items (TTL: 1h)
+[kefin-home-nomouse] CHECK ok   the right arrow moves the row along (now at 946 of 946) and turns the left arrow on
+[kefin-home-nomouse] CHECK ok   at the far end the right arrow turns off (at 946 of 946, right arrow off: true)
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] Cached data for URL: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&ImageTypeLimit=1&E
+[kefin-home-nomouse] [log] [KefinTweaks Watchlist] Loaded watchlist liked Id cache: 0 items
+[kefin-home-nomouse] CHECK ok   the left arrow goes back to the start (at 0)
+[kefin-home-nomouse] NOTE with no mouse, other rows with arrows: ["My Media","Live TV","Next Up","Recently Released Movies","Recently Aired Episodes","Christmas Episodes","Coming Soon","Watchlist","Popular TV Studios","Popular Movie Studios","Watch Again"]; other rows with a scrollbar: []
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount%2CPeople%2CGenres%2CParentBackdropImageTags%2CStudios&Tags=christmas&IncludeItemTypes=Movie&SortBy=Random&Limit=20...
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&SearchTerm=christmas&IncludeItemTypes=Episode&SortBy=Random&Limit=20...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount%2CPeople%2CGenres%2CParentBackdropImageTags%2CStudios&Tags=christmas&IncludeItemTypes=Movie&SortBy=Random&Limit=20: object items (TTL: 1h)
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Shows/Upcoming?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Limit=48&EnableTotalRecordCount=false...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&SearchTerm=christmas&IncludeItemTypes=Episode&SortBy=Random&Limit=20: object items (TTL: 1h)
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Filters=Likes&SortBy=DateCreated&SortOrder=Descending&Limit=20...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Shows/Upcoming?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Limit=48&EnableTotalRecordCount=false: object items (TTL: 24h)
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Filters=Likes&SortBy=DateCreated&SortOrder=Descending&Limit=20: object items (TTL: 24h)
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Series&SortBy=ChildCount&SortOrder=Descending&EnableTotalRecordCount=false...
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Movie&SortBy=ChildCount&SortOrder=Descending&EnableTotalRecordCount=false...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Movie&SortBy=ChildCount&SortOrder=Descending&EnableTotalRecordCount=false: object items (TTL: 168h)
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Studios?UserId=8426ed27d903417291eb988dfc99f15f&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&IncludeItemTypes=Series&SortBy=ChildCount&SortOrder=Descending&EnableTotalRecordCount=false: object items (TTL: 168h)
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [StaleCheck] No cache entry -> Stale
+[kefin-home-nomouse] [log] [KefinTweaks APIHelper] [Fetch] Refreshing data for: http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Filters=IsPlayed&IncludeItemTypes=Movie&SortBy=Random&Limit=20...
+[kefin-home-nomouse] [log] [KefinTweaks IndexedDBCache] Cached data for http://localhost:8096/Users/8426ed27d903417291eb988dfc99f15f/Items?Recursive=true&Fields=PrimaryImageAspectRatio%2CDateCreated%2COverview%2CTaglines%2CProductionYear%2CRecursiveItemCount%2CChildCount%2CUserData%2CProviderIds%2CMediaSourceCount&Filters=IsPlayed&IncludeItemTypes=Movie&SortBy=Random&Limit=20: object items (TTL: 1h)
+18 of 18 browser checks passed
