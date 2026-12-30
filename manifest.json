@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "1.2.0.0",
+        "changelog": "The rows now come after Continue Watching (My Media, Continue Watching, On This Day). This also works with KefinTweaks, where the rows used to sit at the very top. A new setting lets you put them after My Media or at the very top instead. The rows have their own left and right arrows, like Jellyfin's other rows, and no longer show a scrollbar.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/cells2cancer/jellyfin-on-this-day/releases/download/v1.2.0/on-this-day_1.2.0.0.zip",
+        "checksum": "cf11ba98c4ea26f09378c1772ced1b5c",
+        "timestamp": "2026-12-30T17:37:27Z"
+      },
+      {
         "version": "1.1.0.0",
         "changelog": "TV shows, movies and home videos now each get their own row on the home screen. You can go back to one row with everything in the settings.",
         "targetAbi": "12.0.0.0",
