@@ -31,6 +31,8 @@ ffmpeg_in_image() {
 # One tiny sample clip; every test video is a copy of it.
 ffmpeg_in_image -f lavfi -i "testsrc=duration=3:size=320x180:rate=10" -f lavfi -i "sine=frequency=440:duration=3" \
   -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /media/base.mp4
+ffmpeg_in_image -f lavfi -i "testsrc2=duration=3:size=180x320:rate=10" -f lavfi -i "sine=frequency=660:duration=3" \
+  -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /media/base_tall.mp4
 
 TZ="$ZONE" python3 "$HERE/make_media.py" "$WORK/media" > "$WORK/expected.json"
 cat "$WORK/expected.json"
@@ -41,6 +43,13 @@ RECORDED="$(echo "$STAMPS" | sed -n 1p)"
 RIPPED="$(echo "$STAMPS" | sed -n 2p)"
 ffmpeg_in_image -i /media/base.mp4 -c copy -metadata "creation_time=$RECORDED" "/media/home/Beach trip.mp4"
 ffmpeg_in_image -i /media/base.mp4 -c copy -metadata "creation_time=$RIPPED" "/media/movies/Ripped No Info (2004)/Ripped No Info (2004).mkv"
+
+# Artwork, the way a real library has it: a poster and a wide picture for one movie, a poster only for one show,
+# and a still for one episode. Home videos get theirs from the video itself.
+ffmpeg_in_image -f lavfi -i "testsrc2=size=400x600:rate=1" -frames:v 1 "/media/movies/On Day Movie (1996)/poster.jpg"
+ffmpeg_in_image -f lavfi -i "smptebars=size=640x360:rate=1" -frames:v 1 "/media/movies/On Day Movie (1996)/backdrop.jpg"
+ffmpeg_in_image -f lavfi -i "testsrc2=size=400x600:rate=1" -frames:v 1 "/media/shows/Premiere Show (1996)/poster.jpg"
+ffmpeg_in_image -f lavfi -i "mandelbrot=size=640x360:rate=1" -frames:v 1 "/media/shows/Test Show (1992)/Season 01/Test Show S01E01-thumb.jpg"
 
 docker run -d --name "$NAME" -p "$PORT:8096" -e TZ="$ZONE" \
   -v "$WORK/config:/config" -v "$WORK/cache:/cache" -v "$WORK/media:/media:ro" "$IMAGE" >/dev/null

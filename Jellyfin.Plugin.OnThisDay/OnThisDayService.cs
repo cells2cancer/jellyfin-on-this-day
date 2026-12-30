@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -66,6 +67,7 @@ public sealed class OnThisDayService
     private const int BulkFileDateLimit = 20;
 
     private static readonly TimeSpan _snapshotLifetime = TimeSpan.FromMinutes(10);
+    private static readonly TimeSpan _guessLifetime = TimeSpan.FromMinutes(30);
 
     private readonly ILibraryManager _libraryManager;
     private readonly ICollectionManager _collectionManager;
@@ -74,6 +76,7 @@ public sealed class OnThisDayService
     private readonly SemaphoreSlim _syncLock = new(1, 1);
     private readonly SemaphoreSlim _syncSignal = new(0, 1);
     private readonly object _buildLock = new();
+    private readonly ConcurrentDictionary<Guid, (bool OwnVideos, DateTime CheckedUtc)> _libraryGuesses = new();
     private volatile DaySnapshot? _snapshot;
     private volatile bool _syncing;
 
@@ -177,6 +180,11 @@ public sealed class OnThisDayService
                 continue;
             }
 
+            if (defaultMode == LibraryModes.Normal && CanHoldOwnVideos(folder.CollectionType) && LooksLikeOwnVideos(folder))
+            {
+                defaultMode = LibraryModes.HomeVideos;
+            }
+
             string? chosen = null;
             foreach (var setting in configuration.Libraries ?? Array.Empty<LibrarySetting>())
             {
@@ -250,6 +258,7 @@ public sealed class OnThisDayService
             }
 
             var configuration = plugin.Configuration;
+            _libraryGuesses.Clear();
             var snapshot = GetToday(true);
             var collection = FindCollection(configuration);
 
@@ -362,6 +371,12 @@ public sealed class OnThisDayService
             CollectionType.photos => LibraryModes.HomeVideos,
             _ => null
         };
+    }
+
+    private static bool CanHoldOwnVideos(CollectionType? type)
+    {
+        // People often keep their own videos in a library set up as Movies or Shows so they look nicer.
+        return type is null or CollectionType.unknown or CollectionType.movies or CollectionType.tvshows or CollectionType.folders;
     }
 
     private static bool IsExtraOrPart(BaseItem item)
@@ -612,6 +627,50 @@ public sealed class OnThisDayService
 
             found[item.Id] = ToItem(item, date, today, "HomeVideo");
         }
+    }
+
+    // A library where almost nothing was identified online holds someone's own videos, not films and series.
+    private bool LooksLikeOwnVideos(CollectionFolder folder)
+    {
+        if (_libraryGuesses.TryGetValue(folder.Id, out var known) && DateTime.UtcNow - known.CheckedUtc < _guessLifetime)
+        {
+            return known.OwnVideos;
+        }
+
+        var ownVideos = false;
+        try
+        {
+            var total = CountVideos(folder.Id, null);
+            if (total > 0)
+            {
+                var identified = Math.Max(
+                    CountVideos(folder.Id, query => query.HasTmdbId = true),
+                    Math.Max(
+                        CountVideos(folder.Id, query => query.HasImdbId = true),
+                        CountVideos(folder.Id, query => query.HasTvdbId = true)));
+                ownVideos = identified * 10 < total;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "On This Day: could not look at library {Name}", folder.Name);
+        }
+
+        _libraryGuesses[folder.Id] = (ownVideos, DateTime.UtcNow);
+        return ownVideos;
+    }
+
+    private int CountVideos(Guid libraryId, Action<InternalItemsQuery>? narrow)
+    {
+        var query = new InternalItemsQuery
+        {
+            ParentId = libraryId,
+            Recursive = true,
+            IsVirtualItem = false,
+            IncludeItemTypes = [BaseItemKind.Movie, BaseItemKind.Episode, BaseItemKind.Video]
+        };
+        narrow?.Invoke(query);
+        return _libraryManager.GetCount(query);
     }
 
     private int FindFirstYear(BaseItemKind[] kinds)

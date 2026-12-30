@@ -131,11 +131,20 @@ def main():
     print("Libraries")
     # Nothing is looked up online: the sample titles are made up and all their details come from the files here.
     offline = [{"Type": kind, "MetadataFetchers": [], "MetadataFetcherOrder": [], "ImageFetchers": [], "ImageFetcherOrder": []}
-               for kind in ("Movie", "Series", "Season", "Episode", "Video")]
-    for name, kind, path in (("Movies", "movies", "/media/movies"), ("Shows", "tvshows", "/media/shows"), ("Home Videos", "homevideos", "/media/home")):
+               for kind in ("Movie", "Series", "Season", "Episode")]
+    # Own videos get their picture from a frame of the video, which needs no internet either.
+    frames_only = [{"Type": "Movie", "MetadataFetchers": [], "MetadataFetcherOrder": [],
+                    "ImageFetchers": ["Screen Grabber"], "ImageFetcherOrder": ["Screen Grabber"]}]
+    libraries = (
+        ("Movies", "movies", "/media/movies", offline),
+        ("Shows", "tvshows", "/media/shows", offline),
+        ("Home Videos", "homevideos", "/media/home", []),
+        ("Family Tapes", "movies", "/media/tapes", frames_only),
+    )
+    for name, kind, path, type_options in libraries:
         query = urllib.parse.urlencode({"name": name, "collectionType": kind, "paths": path, "refreshLibrary": "false"})
         call("POST", "/Library/VirtualFolders?" + query, raw=True, expect=204,
-             body={"LibraryOptions": {"PathInfos": [{"Path": path}], "TypeOptions": offline, "EnableRealtimeMonitor": False}})
+             body={"LibraryOptions": {"PathInfos": [{"Path": path}], "TypeOptions": type_options, "EnableRealtimeMonitor": False}})
     call("POST", "/Library/Refresh", raw=True)
 
     def scanned():
@@ -155,7 +164,17 @@ def main():
     items = wait_for("the library scan", scanned, seconds=300, every=3)
     print(f"  {len(items)} videos scanned")
 
+    def pictures_ready():
+        result = call("GET", f"/Items?userId={user_id}&Recursive=true&IncludeItemTypes=Movie,Episode,Video&Limit=200")
+        named = {item.get("Name") or "": item for item in result.get("Items", [])}
+        return all((named.get(name) or {}).get("ImageTags", {}).get("Primary") for name in named if "Beach trip" in name or "Phone clip" in name or "Lake house" in name)
+
+    if not eventually(pictures_ready, seconds=120, every=3):
+        print("  note: the server did not make pictures for the home videos; the row will show placeholders for them")
+
     print("Today's list")
+    # A refresh looks at every library again, now that the scan is over.
+    call("POST", "/OnThisDay/Refresh")
     today = call("GET", "/OnThisDay/Today")
     check(today["Date"] == EXPECTED["today"], f"the server's date is {EXPECTED['today']} (plugin says {today['Date']})")
     check(today["Enabled"] is True, "the home row is on by default")
@@ -209,6 +228,7 @@ def main():
     print("   ", modes)
     check(modes.get("Movies") == "Normal" and modes.get("Shows") == "Normal" and modes.get("Home Videos") == "HomeVideos",
           "libraries are sorted into movies/shows and own videos by their type")
+    check(modes.get("Family Tapes") == "HomeVideos", "a Movies library where nothing was identified online is treated as own videos")
     check("Collections" not in modes, "the Collections library is not treated as a video library")
 
     config = plugin_config()
@@ -251,7 +271,8 @@ def main():
     config["Libraries"] = [{"LibraryId": home_id, "Mode": "Skip"}]
     save_plugin_config(config)
     today = call("GET", "/OnThisDay/Today")
-    check(all(entry["Kind"] != "HomeVideo" for entry in today["Items"]) and len(today["Items"]) == 3, "a library set to be left out is left out")
+    left_years = sorted(entry["Year"] for entry in today["Items"])
+    check(left_years == [1992, 1996, 1996, 2004], f"a library set to be left out is left out (years now {left_years})")
     config = plugin_config()
     config["Libraries"] = []
     save_plugin_config(config)

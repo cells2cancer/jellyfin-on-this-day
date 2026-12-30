@@ -25,7 +25,7 @@ Built for Jellyfin 12.4.
 | Movies and shows | The release or air date Jellyfin has. A date that a ripping program stamped into a file is not a release date, so a disc Jellyfin couldn't identify is left out. |
 | Your own videos | The date in the file name (`2015-12-30 Christmas.mp4`, `VID_20151230_101500.mp4`, `Dec 30 2015.mp4`), then the date recorded inside the video, then the date in the folder name, then the file's own date. |
 
-A library set up in Jellyfin as "Home Videos and Photos" is treated as your own videos. Every other video library is treated as movies and shows. You can change this for each library in the settings.
+A library set up in Jellyfin as "Home Videos and Photos" is treated as your own videos. So is a Movies or Shows library where almost nothing was identified online, since that is how many people keep their own videos. Every other video library is treated as movies and shows. You can change this for each library in the settings.
 
 The file's own date is skipped when more than 20 undated videos share it, since that usually means they were all copied that day.
 
