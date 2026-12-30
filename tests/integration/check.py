@@ -3,6 +3,7 @@
 Usage: check.py http://localhost:8096 expected.json   (run with TZ set to the server's time zone)
 """
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -290,7 +291,9 @@ def main():
         check(status == 200 and text.count('data-plugin="OnThisDay"') == 1 and "</body>" in text,
               f"{path} carries the row script once (status {status}, {len(page)} bytes)")
         lowered = {key.lower(): value for key, value in headers.items()}
-        check("etag" not in lowered and int(lowered.get("content-length", len(page))) == len(page), f"{path} is sent whole and can't be kept by the browser as the old page")
+        # Another plugin that also rewrites the page may add its own tag for the rewritten page; that is fine.
+        own_tag_only = "etag" not in lowered or os.environ.get("WITH_OTHER_PLUGINS") == "1"
+        check(own_tag_only and int(lowered.get("content-length", len(page))) == len(page), f"{path} is sent whole and can't be kept by the browser as the old page")
     status, _, other = call("GET", "/web/main.jellyfin.bundle.js", auth=False, raw=True)
     check(b'data-plugin="OnThisDay"' not in other, "other files are sent untouched")
 

@@ -5,6 +5,8 @@ import { chromium } from 'playwright';
 
 const session = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const out = process.argv[3];
+const prefix = process.env.OTD_SHOT_PREFIX || '';
+const withKefinTweaks = process.env.OTD_WITH_KEFINTWEAKS === '1';
 fs.mkdirSync(out, { recursive: true });
 
 const log = [];
@@ -27,6 +29,16 @@ async function shoot(name, viewport) {
     await page.locator('.manualLoginForm button[type="submit"]').click();
 
     await page.waitForSelector('.homeSectionsContainer', { timeout: 90000 });
+    if (withKefinTweaks) {
+        // KefinTweaks draws its own rows, each marked with data-section-id.
+        try {
+            await page.waitForSelector('.homeSectionsContainer [data-section-id]', { timeout: 120000 });
+            await page.waitForTimeout(8000);
+            log.push(`[${name}] KefinTweaks has drawn its rows`);
+        } catch (error) {
+            log.push(`[${name}] KefinTweaks rows did not appear: ${error.message}`);
+        }
+    }
     let rowShown = true;
     try {
         await page.waitForSelector('.onThisDaySection:not(.hide) .card', { timeout: 60000 });
@@ -36,6 +48,32 @@ async function shoot(name, viewport) {
     }
     await page.waitForTimeout(4000);
     await page.screenshot({ path: `${out}/${name}.png`, fullPage: true });
+    const layout = await page.evaluate(() => {
+        const container = Array.from(document.querySelectorAll('.homeSectionsContainer')).find(c => c.offsetParent !== null);
+        if (!container) {
+            return { container: false, scriptTag: !!document.querySelector('script[data-plugin="OnThisDay"]'), scriptRan: !!window.__onThisDayRow };
+        }
+        return {
+            container: true,
+            scriptTag: !!document.querySelector('script[data-plugin="OnThisDay"]'),
+            scriptRan: !!window.__onThisDayRow,
+            containerAttrs: Array.from(container.attributes).map(a => a.name + '=' + a.value.slice(0, 40)),
+            children: Array.from(container.children).map(child => {
+                const style = getComputedStyle(child);
+                const box = child.getBoundingClientRect();
+                return [
+                    (child.className || '').toString().slice(0, 60),
+                    child.dataset.sectionId || '',
+                    'order=' + style.order,
+                    'display=' + style.display,
+                    'h=' + Math.round(box.height),
+                    'y=' + Math.round(box.top + window.scrollY),
+                    (child.querySelector('.sectionTitle')?.textContent || '').slice(0, 40)
+                ].join(' | ');
+            })
+        };
+    });
+    log.push(`[${name}] layout ${JSON.stringify(layout, null, 1)}`);
     if (rowShown) {
         const row = page.locator('.onThisDaySection').first();
         await row.scrollIntoViewIfNeeded();
@@ -54,7 +92,7 @@ async function shoot(name, viewport) {
         });
         log.push(`[${name}] ${JSON.stringify(facts)}`);
     }
-    if (name === 'home-desktop') {
+    if (name === 'home-desktop' && !withKefinTweaks) {
         // The settings page, as an admin sees it in the dashboard.
         try {
             await page.goto(session.base + '/web/#/configurationpage?name=' + encodeURIComponent('On This Day'));
@@ -87,11 +125,11 @@ async function shoot(name, viewport) {
     return rowShown;
 }
 
-const desktop = await shoot('home-desktop', { width: 1440, height: 900 });
-const phone = await shoot('home-phone', { width: 390, height: 844 });
+const desktop = await shoot(prefix + 'home-desktop', { width: 1440, height: 900 });
+const phone = withKefinTweaks ? true : await shoot(prefix + 'home-phone', { width: 390, height: 844 });
 await browser.close();
-fs.writeFileSync(`${out}/console.txt`, log.join('\n') + '\n');
-console.log(log.join('\n'));
+fs.writeFileSync(`${out}/${prefix}console.txt`, log.join('\n') + '\n');
+console.log(log.filter(line => !/\[(debug|log|info)\]/.test(line)).join('\n'));
 if (!desktop || !phone) {
     process.exit(1);
 }

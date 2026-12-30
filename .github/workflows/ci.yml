@@ -64,6 +64,20 @@ jobs:
           cp ../tests/integration/screenshot.mjs .
           node screenshot.mjs ../tests/integration/work/expected.json.session ../shots
 
+      - name: Try it next to KefinTweaks (JavaScript Injector and File Transformation) on 12.0
+        id: kefintweaks
+        continue-on-error: true
+        env:
+          JELLYFIN_VERSION: "12.0"
+          KEEP_SERVER: "1"
+          WITH_OTHER_PLUGINS: "1"
+        run: |
+          bash tests/integration/run.sh Jellyfin.Plugin.OnThisDay/bin/Release/net10.0/Jellyfin.Plugin.OnThisDay.dll
+          python3 tests/integration/kefintweaks_setup.py tests/integration/work/expected.json.session
+          cd shots-tool
+          cp ../tests/integration/screenshot.mjs .
+          OTD_SHOT_PREFIX=kefin- OTD_WITH_KEFINTWEAKS=1 node screenshot.mjs ../tests/integration/work/expected.json.session ../shots
+
       - name: Keep the pictures
         if: always()
         continue-on-error: true

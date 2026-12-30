@@ -25,6 +25,14 @@ sudo rm -rf "$WORK" 2>/dev/null || rm -rf "$WORK"
 mkdir -p "$WORK/media" "$WORK/config/plugins/OnThisDay_1.0.0.0" "$WORK/cache"
 cp "$DLL" "$WORK/config/plugins/OnThisDay_1.0.0.0/"
 
+# Optionally add the plugins people commonly run next to this one, fetched from their own catalogs.
+if [ "${WITH_OTHER_PLUGINS:-0}" = "1" ]; then
+  python3 "$HERE/get_plugin.py" "https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json" \
+    "JavaScript Injector" "$WANTED.0.0" "$WORK/config/plugins"
+  python3 "$HERE/get_plugin.py" "https://www.iamparadox.dev/jellyfin/plugins/manifest.json" \
+    "File Transformation" "$WANTED.0.0" "$WORK/config/plugins" || echo "File Transformation could not be fetched; going on without it"
+fi
+
 ffmpeg_in_image() {
   docker run --rm --entrypoint /usr/lib/jellyfin-ffmpeg/ffmpeg -v "$WORK/media:/media" "$IMAGE" -hide_banner -loglevel error -y "$@"
 }
