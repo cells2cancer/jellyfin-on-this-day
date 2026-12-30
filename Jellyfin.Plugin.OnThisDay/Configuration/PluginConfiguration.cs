@@ -38,6 +38,36 @@ public static class LibraryModes
 }
 
 /// <summary>
+/// The names of the places the home rows can go.
+/// </summary>
+public static class RowPositions
+{
+    /// <summary>Straight after Continue Watching, or after My Media when there is no Continue Watching row.</summary>
+    public const string AfterContinueWatching = "AfterContinueWatching";
+
+    /// <summary>Straight after My Media.</summary>
+    public const string AfterMyMedia = "AfterMyMedia";
+
+    /// <summary>Above everything else on the home screen.</summary>
+    public const string Top = "Top";
+
+    /// <summary>
+    /// Gives back one of the known names, whatever was saved.
+    /// </summary>
+    /// <param name="value">The saved value.</param>
+    /// <returns>A known name.</returns>
+    public static string Normalize(string? value)
+    {
+        if (string.Equals(value, AfterMyMedia, StringComparison.OrdinalIgnoreCase))
+        {
+            return AfterMyMedia;
+        }
+
+        return string.Equals(value, Top, StringComparison.OrdinalIgnoreCase) ? Top : AfterContinueWatching;
+    }
+}
+
+/// <summary>
 /// Plugin settings.
 /// </summary>
 public class PluginConfiguration : BasePluginConfiguration
@@ -82,6 +112,11 @@ public class PluginConfiguration : BasePluginConfiguration
     /// instead of a single row with everything.
     /// </summary>
     public bool SeparateRows { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets where the home rows go: AfterContinueWatching, AfterMyMedia or Top.
+    /// </summary>
+    public string RowPosition { get; set; } = RowPositions.AfterContinueWatching;
 
     /// <summary>
     /// Gets or sets a value indicating whether an "On This Day" collection is kept for TV apps.

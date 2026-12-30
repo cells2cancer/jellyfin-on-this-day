@@ -1,4 +1,5 @@
-// Signs in to the test server in a real browser and takes pictures of the home screen with the On This Day row.
+// Signs in to the test server in a real browser, checks where the On This Day rows sit and that their arrows work,
+// and takes pictures of the home screen.
 // Usage: node screenshot.mjs expected.json.session output-folder
 import fs from 'node:fs';
 import { chromium } from 'playwright';
@@ -10,10 +11,75 @@ const withKefinTweaks = process.env.OTD_WITH_KEFINTWEAKS === '1';
 fs.mkdirSync(out, { recursive: true });
 
 const log = [];
+const results = [];
 const browser = await chromium.launch();
 
-async function shoot(name, viewport) {
+function check(name, condition, message) {
+    results.push({ name, ok: !!condition, message });
+    log.push(`[${name}] CHECK ${condition ? 'ok  ' : 'FAIL'} ${message}`);
+}
+
+// A browser that says it has no mouse: a touch screen, a remote-desktop session, a computer with no mouse plugged in.
+// Jellyfin's own rows then show a scrollbar instead of arrows.
+function pretendThereIsNoMouse() {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = query => {
+        if (/pointer:\s*fine/.test(query)) {
+            return {
+                matches: false, media: query, onchange: null,
+                addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {},
+                dispatchEvent() { return false; }
+            };
+        }
+        return real(query);
+    };
+}
+
+// What is on the home screen, top to bottom, and how each On This Day row is built.
+function readHomeScreen() {
+    const container = Array.from(document.querySelectorAll('.homeSectionsContainer')).find(c => c.offsetParent !== null);
+    const holder = container && container.querySelector(':scope > .onThisDaySection');
+    if (!container || !holder) {
+        return null;
+    }
+
+    const shown = Array.from(container.children)
+        .filter(child => child.getBoundingClientRect().height > 0)
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    const titleOf = element => (element.querySelector('.sectionTitle')?.textContent || '').trim();
+    const at = shown.indexOf(holder);
+
+    const scrollbarShowing = scroller => scroller.offsetHeight - scroller.clientHeight > 0;
+    const otherRows = shown.filter(child => child !== holder);
+    return {
+        topToBottom: shown.map(child => child === holder ? '[On This Day]' : titleOf(child)).slice(0, 8),
+        above: at > 0 ? titleOf(shown[at - 1]) : '(nothing)',
+        below: at >= 0 && at < shown.length - 1 ? titleOf(shown[at + 1]) : '(nothing)',
+        rows: Array.from(holder.querySelectorAll('.onThisDayRow')).map(row => {
+            const scroller = row.querySelector('.onThisDayScroller, .emby-scroller');
+            const arrows = Array.from(row.querySelectorAll('.emby-scrollbuttons-button'));
+            return {
+                title: titleOf(row),
+                cards: row.querySelectorAll('.card').length,
+                more: scroller.scrollWidth - scroller.clientWidth,
+                arrowsShown: arrows.filter(button => button.getBoundingClientRect().width > 0).length,
+                leftOff: arrows.length ? arrows[0].disabled : null,
+                rightOff: arrows.length ? arrows[arrows.length - 1].disabled : null,
+                scrollbar: scrollbarShowing(scroller),
+                at: Math.round(scroller.scrollLeft)
+            };
+        }),
+        // Jellyfin's (or KefinTweaks') own rows, for comparison.
+        othersWithArrows: otherRows.filter(child => Array.from(child.querySelectorAll('.emby-scrollbuttons-button')).some(b => b.getBoundingClientRect().width > 0)).map(titleOf),
+        othersWithScrollbar: otherRows.filter(child => Array.from(child.querySelectorAll('.emby-scroller')).some(scrollbarShowing)).map(titleOf)
+    };
+}
+
+async function shoot(name, viewport, options = {}) {
     const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+    if (options.noMouse) {
+        await context.addInitScript(pretendThereIsNoMouse);
+    }
     const page = await context.newPage();
     page.on('console', message => log.push(`[${name}] [${message.type()}] ${message.text()}`));
     page.on('pageerror', error => log.push(`[${name}] [pageerror] ${error.message}`));
@@ -46,6 +112,7 @@ async function shoot(name, viewport) {
         rowShown = false;
         log.push(`[${name}] the On This Day row did not appear: ${error.message}`);
     }
+    check(name, rowShown, 'the On This Day rows are on the home screen');
     await page.waitForTimeout(4000);
     await page.screenshot({ path: `${out}/${name}.png`, fullPage: true });
     const layout = await page.evaluate(() => {
@@ -57,7 +124,8 @@ async function shoot(name, viewport) {
             container: true,
             scriptTag: !!document.querySelector('script[data-plugin="OnThisDay"]'),
             scriptRan: !!window.__onThisDayRow,
-            containerAttrs: Array.from(container.attributes).map(a => a.name + '=' + a.value.slice(0, 40)),
+            layoutClasses: document.documentElement.className,
+            finePointer: window.matchMedia('(pointer: fine)').matches,
             children: Array.from(container.children).map(child => {
                 const style = getComputedStyle(child);
                 const box = child.getBoundingClientRect();
@@ -74,31 +142,63 @@ async function shoot(name, viewport) {
         };
     });
     log.push(`[${name}] layout ${JSON.stringify(layout, null, 1)}`);
+
     if (rowShown) {
         const row = page.locator('.onThisDaySection').first();
         await row.scrollIntoViewIfNeeded();
         await row.screenshot({ path: `${out}/${name}-row.png` });
-        const facts = await page.evaluate(() => {
-            const section = document.querySelector('.onThisDaySection');
-            const sections = Array.from(document.querySelectorAll('.homeSectionsContainer > *'));
-            return {
-                rows: Array.from(section.querySelectorAll('.onThisDayRow')).map(row =>
-                    (row.querySelector('.sectionTitle')?.textContent || '') + ': ' + row.querySelectorAll('.card').length + ' cards'),
-                cards: section.querySelectorAll('.card').length,
-                position: sections.indexOf(section),
-                sectionCount: sections.length,
-                firstCard: section.querySelector('.card')?.innerText,
-                otherSectionTitles: sections.filter(s => s !== section).map(s => s.querySelector('.sectionTitle')?.textContent).filter(Boolean)
-            };
-        });
-        log.push(`[${name}] ${JSON.stringify(facts)}`);
+
+        const home = await page.evaluate(readHomeScreen);
+        log.push(`[${name}] home ${JSON.stringify(home)}`);
+        check(name, home && /^Continue Watching/.test(home.above),
+            `the rows come straight after Continue Watching (above them: "${home?.above}"; top to bottom: ${home?.topToBottom.join(' > ')})`);
+        check(name, home && home.rows.every(r => !r.scrollbar), 'no On This Day row shows a scrollbar');
+
+        const long = home ? home.rows.findIndex(r => r.more > 20) : -1;
+        if (options.phone) {
+            check(name, home && home.rows.every(r => r.arrowsShown === 0), 'on a phone-sized screen the rows have no arrows (they are swiped)');
+        } else if (long === -1) {
+            check(name, false, 'a row long enough to need arrows was expected');
+        } else {
+            const before = home.rows[long];
+            check(name, before.arrowsShown === 2 && before.leftOff === true && before.rightOff === false,
+                `"${before.title}" has both arrows, with the left one off at the start (${JSON.stringify(before)})`);
+            check(name, home.rows.filter(r => r.more <= 20).every(r => r.arrowsShown === 0), 'rows that fit on screen have no arrows');
+
+            const longRow = page.locator('.onThisDaySection .onThisDayRow').nth(long);
+            await longRow.locator('.emby-scrollbuttons-button[data-direction="right"]').click();
+            await page.waitForTimeout(1500);
+            const afterRight = (await page.evaluate(readHomeScreen)).rows[long];
+            check(name, afterRight.at > 0 && afterRight.leftOff === false,
+                `the right arrow moves the row along (now at ${afterRight.at} of ${before.more}) and turns the left arrow on`);
+            // Keep going right until the end is reached.
+            for (let i = 0; i < 12 && !(await page.evaluate(readHomeScreen)).rows[long].rightOff; i++) {
+                await longRow.locator('.emby-scrollbuttons-button[data-direction="right"]').click();
+                await page.waitForTimeout(900);
+            }
+            const atEnd = (await page.evaluate(readHomeScreen)).rows[long];
+            check(name, atEnd.rightOff === true && Math.abs(atEnd.at - before.more) <= 2,
+                `at the far end the right arrow turns off (at ${atEnd.at} of ${before.more})`);
+            for (let i = 0; i < 12 && !(await page.evaluate(readHomeScreen)).rows[long].leftOff; i++) {
+                await longRow.locator('.emby-scrollbuttons-button[data-direction="left"]').click();
+                await page.waitForTimeout(900);
+            }
+            const backAtStart = (await page.evaluate(readHomeScreen)).rows[long];
+            check(name, backAtStart.at === 0 && backAtStart.leftOff === true, `the left arrow goes back to the start (at ${backAtStart.at})`);
+        }
+
+        if (options.noMouse) {
+            // Not a pass or fail of the plugin: this records what Jellyfin's own rows do in a browser with no mouse.
+            log.push(`[${name}] NOTE with no mouse, other rows with arrows: ${JSON.stringify(home?.othersWithArrows)}; other rows with a scrollbar: ${JSON.stringify(home?.othersWithScrollbar)}`);
+        }
     }
-    if (name.endsWith('home-desktop')) {
+
+    if (name.endsWith('home-desktop') || name.endsWith('home-nomouse')) {
         // A picture of what is on screen when the home page opens, for the README.
         try {
-            await page.setViewportSize({ width: 1440, height: 1180 });
+            await page.setViewportSize({ width: 1440, height: 1700 });
             await page.evaluate(() => window.scrollTo(0, 0));
-            await page.mouse.move(720, 1170);
+            await page.mouse.move(720, 1690);
             await page.waitForTimeout(2500);
             await page.screenshot({ path: `${out}/${name}-view.png` });
         } catch (error) {
@@ -109,6 +209,7 @@ async function shoot(name, viewport) {
     if (name === 'home-desktop' && !withKefinTweaks && rowShown) {
         // The collection, opened by clicking a row's title.
         try {
+            await page.setViewportSize({ width: 1440, height: 1180 });
             await page.locator('.onThisDaySection a.sectionTitleTextButton').first().click();
             await page.waitForFunction(() => location.hash.includes('details'), null, { timeout: 30000 });
             await page.waitForSelector('.itemDetailPage:not(.hide) .card', { timeout: 60000 });
@@ -127,8 +228,10 @@ async function shoot(name, viewport) {
                 };
             });
             log.push(`[collection] ${JSON.stringify(collection)}`);
+            check(name, /On This Day/.test(collection.name || ''), `a row's title opens the collection ("${collection.name}")`);
         } catch (error) {
             log.push(`[collection] could not open the collection: ${error.message}`);
+            check(name, false, 'a row\'s title opens the collection');
             await page.screenshot({ path: `${out}/collection-problem.png` }).catch(() => {});
         }
         await page.setViewportSize({ width: 1440, height: 900 });
@@ -148,30 +251,39 @@ async function shoot(name, viewport) {
                 ticked: Array.from(document.querySelectorAll('#OnThisDayConfigForm input[type=checkbox]')).map(box => box.id + '=' + box.checked),
                 title: document.querySelector('#Title')?.value,
                 order: document.querySelector('#NewestFirst')?.value,
+                place: document.querySelector('#RowPosition')?.value,
                 max: document.querySelector('#MaxRowItems')?.value
             }));
             log.push(`[settings] ${JSON.stringify(settings)}`);
+            check(name, settings.place === 'AfterContinueWatching', `the settings page shows where the rows go (${settings.place})`);
 
             // Save once, unchanged, and make sure the page and the server are both still happy.
             await page.locator('#OnThisDayConfigForm button[type="submit"]').click();
             await page.waitForTimeout(4000);
             const after = await page.evaluate(() => document.querySelector('#OtdTodaySummary')?.innerText);
             log.push(`[settings] after save: ${after}`);
+            check(name, /Today is/.test(after || ''), 'saving the settings page works');
         } catch (error) {
             log.push(`[settings] could not show the settings page: ${error.message}`);
+            check(name, false, 'the settings page opens');
             await page.screenshot({ path: `${out}/settings-problem.png`, fullPage: true }).catch(() => {});
         }
     }
 
     await context.close();
-    return rowShown;
 }
 
-const desktop = await shoot(prefix + 'home-desktop', { width: 1440, height: 900 });
-const phone = withKefinTweaks ? true : await shoot(prefix + 'home-phone', { width: 390, height: 844 });
+await shoot(prefix + 'home-desktop', { width: 1440, height: 900 });
+await shoot(prefix + 'home-nomouse', { width: 1440, height: 900 }, { noMouse: true });
+if (!withKefinTweaks) {
+    await shoot(prefix + 'home-phone', { width: 390, height: 844 }, { phone: true });
+}
 await browser.close();
+
+const failed = results.filter(result => !result.ok);
+log.push(`${results.length - failed.length} of ${results.length} browser checks passed`);
 fs.writeFileSync(`${out}/${prefix}console.txt`, log.join('\n') + '\n');
 console.log(log.filter(line => !/\[(debug|log|info)\]/.test(line)).join('\n'));
-if (!desktop || !phone) {
+if (failed.length) {
     process.exit(1);
 }

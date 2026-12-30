@@ -178,6 +178,7 @@ def main():
     call("POST", "/OnThisDay/Refresh")
     today = call("GET", "/OnThisDay/Today")
     check(today["SeparateRows"] is True, "TV shows, movies and home videos get a row each by default")
+    check(today.get("Position") == "AfterContinueWatching", f"the rows go after Continue Watching by default (got {today.get('Position')})")
     rows = {}
     for entry in today["Items"]:
         rows.setdefault(entry["Row"], []).append(entry)
@@ -307,9 +308,20 @@ def main():
     config["MaxRowItems"] = 50
     save_plugin_config(config)
 
+    for chosen, wanted in (("Top", "Top"), ("AfterMyMedia", "AfterMyMedia"), ("somewhere else", "AfterContinueWatching")):
+        config = plugin_config()
+        config["RowPosition"] = chosen
+        save_plugin_config(config)
+        got_position = call("GET", "/OnThisDay/Today").get("Position")
+        check(got_position == wanted, f"with the place set to \"{chosen}\", the home screen is told {wanted} (got {got_position})")
+    config = plugin_config()
+    config["RowPosition"] = "AfterContinueWatching"
+    save_plugin_config(config)
+
     print("Home row script")
     status, headers, script = call("GET", "/OnThisDay/ClientScript", auth=False, raw=True)
     check(status == 200 and b"onThisDaySection" in script, "the row script is served")
+    check(b"onThisDayArrows" in script and b"AfterContinueWatching" in script, "the row script has its own arrows and knows where the rows go")
     for path in ("/web/index.html", "/web/"):
         status, headers, page = call("GET", path, auth=False, raw=True,
                                      headers={"Accept-Encoding": "gzip, br", "If-None-Match": '"stale"', "If-Modified-Since": "Wed, 01 Jan 2031 00:00:00 GMT"})
@@ -339,6 +351,16 @@ def main():
             print("  -", failure)
         sys.exit(1)
     print("All checks passed.")
+
+    # For the pictures: leave one film partly watched, so the home screen has a Continue Watching row to sit under.
+    try:
+        films = call("GET", f"/Items?userId={user_id}&Recursive=true&IncludeItemTypes=Movie&SearchTerm=Other%20Day%20Movie").get("Items", [])
+        if films:
+            call("POST", f"/UserItems/{films[0]['Id']}/UserData?userId={user_id}", body={"PlaybackPositionTicks": 12000000})
+        resumable = call("GET", f"/UserItems/Resume?userId={user_id}&mediaTypes=Video").get("Items", [])
+        print("Partly watched, for the Continue Watching row:", names_of(resumable))
+    except Exception as error:  # the pictures still work without it
+        print("Could not leave a film partly watched:", error)
     # Leave what the screenshot step needs.
     with open(sys.argv[2] + ".session", "w", encoding="utf-8") as handle:
         json.dump({"base": BASE, "user": USER, "password": PASSWORD, "token": token, "userId": user_id, "serverId": session.get("ServerId")}, handle)

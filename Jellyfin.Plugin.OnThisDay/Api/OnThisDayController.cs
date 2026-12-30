@@ -59,6 +59,7 @@ public class OnThisDayController : ControllerBase
         var snapshot = _service.GetToday();
         var limit = Math.Clamp(configuration.MaxRowItems, 1, 200);
         result.SeparateRows = configuration.SeparateRows;
+        result.Position = RowPositions.Normalize(configuration.RowPosition);
         result.Date = snapshot.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         result.DateLabel = snapshot.Date.ToString("MMMM d", CultureInfo.InvariantCulture);
         result.Total = snapshot.Items.Count;
@@ -191,6 +192,9 @@ public class TodayDto
 
     /// <summary>Gets or sets a value indicating whether TV shows, movies and home videos each get their own row.</summary>
     public bool SeparateRows { get; set; }
+
+    /// <summary>Gets or sets where the rows go on the home screen: AfterContinueWatching, AfterMyMedia or Top.</summary>
+    public string Position { get; set; } = RowPositions.AfterContinueWatching;
 
     /// <summary>Gets or sets the id of the On This Day collection, if there is one.</summary>
     public string? CollectionId { get; set; }

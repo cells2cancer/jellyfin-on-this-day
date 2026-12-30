@@ -60,6 +60,14 @@
                             <option value="false">One row with everything</option>
                         </select>
                     </div>
+                    <div class="selectContainer">
+                        <select is="emby-select" id="RowPosition" label="Where the rows go on the home screen">
+                            <option value="AfterContinueWatching">After Continue Watching</option>
+                            <option value="AfterMyMedia">After My Media</option>
+                            <option value="Top">At the very top</option>
+                        </select>
+                        <div class="fieldDescription">With no Continue Watching row to follow, the rows go after My Media.</div>
+                    </div>
                     <div class="checkboxContainer checkboxContainer-withDescription">
                         <label>
                             <input is="emby-checkbox" type="checkbox" id="EnableCollection" />
@@ -154,6 +162,7 @@
                         page.querySelector('#Title').value = config.Title || 'On This Day';
                         page.querySelector('#NewestFirst').value = config.NewestFirst === false ? 'false' : 'true';
                         page.querySelector('#SeparateRows').value = config.SeparateRows === false ? 'false' : 'true';
+                        page.querySelector('#RowPosition').value = ['AfterMyMedia', 'Top'].indexOf(config.RowPosition) !== -1 ? config.RowPosition : 'AfterContinueWatching';
                         page.querySelector('#MaxRowItems').value = config.MaxRowItems || 50;
                         return loadStatus();
                     }).then(function () {
@@ -185,6 +194,7 @@
                         config.Title = page.querySelector('#Title').value.trim() || 'On This Day';
                         config.NewestFirst = page.querySelector('#NewestFirst').value !== 'false';
                         config.SeparateRows = page.querySelector('#SeparateRows').value !== 'false';
+                        config.RowPosition = page.querySelector('#RowPosition').value || 'AfterContinueWatching';
                         config.MaxRowItems = Math.min(200, Math.max(1, parseInt(page.querySelector('#MaxRowItems').value, 10) || 50));
                         config.Libraries = Array.from(page.querySelectorAll('.otdLibrary')).map(function (select) {
                             return { LibraryId: select.getAttribute('data-id'), Mode: select.value };
