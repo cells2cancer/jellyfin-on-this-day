@@ -2,7 +2,7 @@
 
 Shows what you own that came out on today's date in past years: the episode that aired 20 years ago today, the movie released 30 years ago today, the home video you shot 5 years ago today.
 
-Built for Jellyfin 12.4.
+Works on Jellyfin 12.0 and newer.
 
 ## What you get
 
@@ -58,4 +58,4 @@ The plugin checks the clock every two minutes instead of relying on a midnight t
 
 ## Building
 
-Every push is built, checked with unit tests, and then tried on a real Jellyfin 12.4 server with made-up sample videos (see `tests/integration`). To release a new version, change the number in `VERSION` and the text in `RELEASE_NOTES.md`; the next push publishes it and adds it to `manifest.json`.
+Every push is built, checked with unit tests, and then tried on real Jellyfin 12.0 and 12.4 servers with made-up sample videos (see `tests/integration`). To release a new version, change the number in `VERSION` and the text in `RELEASE_NOTES.md`; the next push publishes it and adds it to `manifest.json`.

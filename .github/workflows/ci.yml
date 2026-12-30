@@ -1,4 +1,4 @@
-# Every push: build the plugin, run the date tests, then try it on a real Jellyfin 12.4 server with made-up sample videos.
+# Every push: build the plugin, run the date tests, then try it on real Jellyfin 12.0 and 12.4 servers with made-up sample videos.
 # When the number in the VERSION file has not been released yet, the push also publishes it as a release and adds it to
 # manifest.json, which is what Jellyfin installs from. To release a new version: change VERSION and RELEASE_NOTES.md.
 name: CI
@@ -42,12 +42,18 @@ jobs:
           dotnet build Jellyfin.Plugin.OnThisDay --configuration Release \
             -p:Version="$VERSION" -p:AssemblyVersion="$VERSION" -p:FileVersion="$VERSION"
 
-      - name: Try it on a real Jellyfin server
+      - name: Try it on a real Jellyfin 12.4 server
         env:
+          JELLYFIN_VERSION: "12.4"
+        run: bash tests/integration/run.sh Jellyfin.Plugin.OnThisDay/bin/Release/net10.0/Jellyfin.Plugin.OnThisDay.dll
+
+      - name: Try it on a real Jellyfin 12.0 server
+        env:
+          JELLYFIN_VERSION: "12.0"
           KEEP_SERVER: "1"
         run: bash tests/integration/run.sh Jellyfin.Plugin.OnThisDay/bin/Release/net10.0/Jellyfin.Plugin.OnThisDay.dll
 
-      - name: Take pictures of the home row
+      - name: Take pictures of the home row (on 12.0)
         id: pictures
         continue-on-error: true
         run: |

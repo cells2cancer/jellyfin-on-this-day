@@ -14,8 +14,9 @@
 
   <ItemGroup>
     <!-- The server ships these itself, so they are compiled against but not bundled with the plugin. -->
-    <PackageReference Include="Jellyfin.Controller" Version="12.4.0" ExcludeAssets="runtime" />
-    <PackageReference Include="Jellyfin.Model" Version="12.4.0" ExcludeAssets="runtime" />
+    <!-- Built against 12.0, the oldest Jellyfin 12, so every 12.x server can install it. -->
+    <PackageReference Include="Jellyfin.Controller" Version="12.0.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Jellyfin.Model" Version="12.0.0" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <ItemGroup>

@@ -10,13 +10,14 @@ NAME="otd-jellyfin"
 PORT="${JELLYFIN_PORT:-8096}"
 ZONE="America/New_York"
 
+WANTED="${JELLYFIN_VERSION:-12.4}"
 IMAGE="${JELLYFIN_IMAGE:-}"
 if [ -z "$IMAGE" ]; then
-  for candidate in jellyfin/jellyfin:12.4 jellyfin/jellyfin:12.4.0 ghcr.io/jellyfin/jellyfin:12.4 ghcr.io/jellyfin/jellyfin:12.4.0; do
+  for candidate in "jellyfin/jellyfin:$WANTED" "jellyfin/jellyfin:$WANTED.0" "ghcr.io/jellyfin/jellyfin:$WANTED" "ghcr.io/jellyfin/jellyfin:$WANTED.0"; do
     if docker pull -q "$candidate" >/dev/null 2>&1; then IMAGE="$candidate"; break; fi
   done
 fi
-if [ -z "$IMAGE" ]; then echo "Could not pull a Jellyfin 12.4 image"; exit 1; fi
+if [ -z "$IMAGE" ]; then echo "Could not pull a Jellyfin $WANTED image"; exit 1; fi
 echo "Jellyfin image: $IMAGE"
 
 docker rm -f "$NAME" >/dev/null 2>&1 || true
