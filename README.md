@@ -77,7 +77,7 @@ The rows are drawn by a small script that runs in Jellyfin's web page. Any app t
 | Samsung TV app (Tizen) | Not confirmed | Yes |
 | Android TV, Fire TV, Roku, Apple TV, Kodi and other native apps | No | Yes |
 
-The automated tests check the rows in a desktop-sized and a phone-sized browser window. The other apps marked "Yes" load the same page from the server; they are the apps other web-page plugins such as KefinTweaks list as supported. The Samsung app may use its own built-in copy of Jellyfin's page, which the server can't add rows to.
+The automated tests check the rows in a desktop browser and in a browser set up as a phone. The other apps marked "Yes" load the same page from the server; they are the apps other web-page plugins such as KefinTweaks list as supported. The Samsung app may use its own built-in copy of Jellyfin's page, which the server can't add rows to.
 
 ## The home screen rows
 
@@ -102,11 +102,12 @@ Other details:
 - **Clicking.** A card opens that title. The row's title opens the collection.
 - **How many.** Up to 50 titles in each row. You can change that.
 - **Who sees what.** Each person only sees titles from libraries they have access to. The plugin sends the page a list of ids and years, and the page then asks Jellyfin for those titles as the signed-in person.
-- **Where.** On Jellyfin's standard home screen the rows come right after My Media. With KefinTweaks they sit at the very top.
+- **Where.** Straight after Continue Watching, so the home screen reads My Media, Continue Watching, On This Day. When there is no Continue Watching row, the rows go after My Media. You can choose after My Media or the very top instead. This is the same on Jellyfin's standard home screen and with KefinTweaks.
+- **Moving along a row.** On a computer, a row with more titles than fit has left and right arrows at its top right, like Jellyfin's own rows. Each click moves by as many whole cards as fit. On a phone or tablet you swipe. The rows never show a scrollbar.
 
 With one row instead of three, the row is called "On This Day · December 30" and holds everything together.
 
-![The rows at the top of a KefinTweaks home screen](docs/images/home-rows-kefintweaks.png)
+![The rows on a KefinTweaks home screen](docs/images/home-rows-kefintweaks.png)
 
 *The same rows on a home screen run by KefinTweaks.*
 
@@ -209,6 +210,7 @@ The box at the top says what today's date is on the server and lists every title
 | Home videos and other videos | On | Include your own videos, music videos and loose videos. |
 | A row on the home screen | On | Show the rows. With this off, Jellyfin's page is sent exactly as it is. Reload the page after changing it. |
 | Rows on the home screen | One row each for TV shows, movies and home videos | Or one row with everything. |
+| Where the rows go on the home screen | After Continue Watching | Or after My Media, or at the very top. With no Continue Watching row to follow, the rows go after My Media. Reload the page after changing it. |
 | An "On This Day" collection | On | Keep the collection. Unticking it removes the collection. |
 | Name | On This Day | The start of each row title, and the collection's name when it is first made. |
 | Order | Most recent first | Or oldest first. |
@@ -243,9 +245,10 @@ The web page keeps the rows it loaded for five minutes. Something you just added
 
 ## Other plugins
 
-The plugin is tested next to **KefinTweaks**, **JavaScript Injector** and **File Transformation**, which many people use to change the home screen. Every push is run on a Jellyfin 12.0 server with all three installed (JavaScript Injector 4.2.0.0 and File Transformation 3.0.3.0 at the time of writing), and the run reports whether the rows appeared. That run depends on other people's download servers, so a failure there is reported but does not hold up a release.
+The plugin is tested next to **KefinTweaks**, **JavaScript Injector** and **File Transformation**, which many people use to change the home screen. Every push is run on a Jellyfin 12.0 server with all three installed (JavaScript Injector 4.2.0.0 and File Transformation 3.0.3.0 at the time of writing), and the run checks that the rows appear, sit in the right place and have working arrows. That run depends on other people's download servers, so a failure there is reported but does not hold up a release.
 
-- KefinTweaks draws its own home screen and hides Jellyfin's standard rows. It leaves rows from other plugins alone, so the On This Day rows show at the very top, above KefinTweaks' My Media.
+- KefinTweaks draws its own home screen, hides Jellyfin's standard rows and puts its rows in order by number. The On This Day rows take the number of the row they follow and sit directly below it: KefinTweaks' Continue Watching, or its My Media when there is no Continue Watching.
+- KefinTweaks draws its own arrows on its rows. The On This Day rows have their own too, in the same place and with the same look.
 - JavaScript Injector and File Transformation also add things to Jellyfin's page as it is sent. In the test, the page ends up carrying this plugin's script and JavaScript Injector's side by side.
 
 Plugins that replace the home screen in other ways have not been tested. If the rows are missing, the collection still works, and the settings page still shows today's list.
@@ -255,6 +258,14 @@ Plugins that replace the home screen in other ways have not been tested. If the 
 **On This Day isn't in the plugin list after adding the repository.**
 - Check your Jellyfin version: it is in the top-left corner of the Dashboard, under the server's name. It must be 12.0 or newer.
 - Remove the repository under **Manage Repositories** and add it again. Jellyfin can hold on to an old copy of the list.
+
+**The rows are in the wrong place.**
+- Open **Dashboard → Plugins → On This Day** and check **Where the rows go on the home screen**.
+- Load the page fresh: close the app and reopen it, or press Ctrl+F5 in a browser.
+- With no Continue Watching row on your home screen, the rows go after My Media. With neither, they go to the top.
+
+**A row has a scrollbar under it and no arrows.**
+- That was version 1.1.0 and older, in a browser that reports no mouse (a touch screen, a remote-desktop session). Update to 1.2.0 or newer, restart Jellyfin and load the page fresh.
 
 **It's installed, but there are no rows.**
 1. Restart Jellyfin. A plugin does nothing until the restart after it was installed.
@@ -293,7 +304,7 @@ Everything the plugin writes to Jellyfin's log starts with `On This Day:`. Searc
 - The rows only show in apps that use Jellyfin's web page. Native TV apps get the collection.
 - Row titles and labels are in English.
 - Photos are not included.
-- Where the rows sit on the home screen can't be changed.
+- The rows can go after Continue Watching, after My Media or at the very top. Other places can't be chosen.
 - A title Jellyfin has no date for can't be matched. For movies and episodes that means identifying it; for your own videos it means a date in the name.
 - Matching is by whole day in the server's time zone.
 
@@ -309,6 +320,7 @@ Nothing else was changed, so nothing else needs undoing.
 
 | Version | What changed |
 |---|---|
+| 1.2.0 | The rows come after Continue Watching (My Media, Continue Watching, On This Day), also with KefinTweaks, where they used to float to the top. A new setting chooses the place. The rows have their own left and right arrows and never show a scrollbar. |
 | 1.1.0 | TV shows, movies and home videos each get their own row. The limit on titles applies to each row. One combined row can still be chosen. |
 | 1.0.1 | Works on Jellyfin 12.0 and newer. Version 1.0.0 only installed on 12.4. |
 | 1.0.0 | First release: the home row, the collection, the settings page. |
@@ -351,6 +363,16 @@ A piece of ASP.NET Core middleware sits in front of Jellyfin's web server. For a
 
 and sends the result. The response loses its `ETag` and `Last-Modified` headers so that a browser can't keep the changed page under the file's old tag. Every other request passes straight through. A page that isn't a normal HTML page (not status 200, not `text/html`, or larger than 4 MB) is sent unchanged.
 
+### Where the rows go, and how they scroll
+
+The script adds one holder to the home screen and draws the rows inside it.
+
+- **Jellyfin's standard home screen.** Rows are laid out in the order they sit in the page, so the holder is put straight after the Continue Watching row. That row is recognised by its shape: a plain heading over a row that follows video playback. It is in the page even when it is empty and hidden, so the place holds on a day with nothing to continue.
+- **KefinTweaks.** Its rows are marked with `data-section-id` and laid out by the CSS `order` number, not by where they sit in the page. The holder takes the same number as the row it follows (`continueWatching` or `continueWatchingAndNextUp`, else `my-media`) and sits straight after it in the page, which puts it directly below.
+- Rows on the home screen load one at a time, so the place is checked again whenever the page changes.
+
+On a TV the rows use Jellyfin's own scroller, which follows the remote. Everywhere else each row is a plain sideways-scrolling strip with its scrollbar hidden, plus two arrow buttons on a computer. Jellyfin's scroller is not used there because it replaces its arrows with a scrollbar whenever the browser reports no mouse: a touch screen, a remote-desktop session, a computer with no mouse plugged in. Jellyfin also loads the styles for its arrows only once one of its own rows shows some, so the script carries those styles itself.
+
 ### Endpoints
 
 | Endpoint | Who can call it | What it does |
@@ -369,6 +391,7 @@ and sends the result. The response loses its `ETag` and `Last-Modified` headers 
   "Date": "2026-12-30",
   "DateLabel": "December 30",
   "SeparateRows": true,
+  "Position": "AfterContinueWatching",
   "CollectionId": "0123456789abcdef0123456789abcdef",
   "Total": 3,
   "Items": [
@@ -379,7 +402,7 @@ and sends the result. The response loses its `ETag` and `Last-Modified` headers 
 }
 ```
 
-`Kind` is `Movie`, `Series`, `Episode`, `Video` or `HomeVideo`. `Row` is `tv`, `movies` or `home`. `Total` counts every title today, including any past the row limit. It carries no names: the page fetches the items from Jellyfin itself, as the signed-in user.
+`Kind` is `Movie`, `Series`, `Episode`, `Video` or `HomeVideo`. `Row` is `tv`, `movies` or `home`. `Position` is `AfterContinueWatching`, `AfterMyMedia` or `Top`. `Total` counts every title today, including any past the row limit. It carries no names: the page fetches the items from Jellyfin itself, as the signed-in user.
 
 `GET /OnThisDay/Status` returns the date, the count, every title's name, year, label and kind, whether the collection exists, whether Jellyfin's grouping setting is on, and each library with its id, name, type, the treatment in use and the treatment the plugin would choose.
 
@@ -423,7 +446,16 @@ bash tests/integration/run.sh Jellyfin.Plugin.OnThisDay/bin/Release/net10.0/Jell
 | `KEEP_SERVER=1` | Leave the test server running afterwards on port 8096. |
 | `WITH_OTHER_PLUGINS=1` | Also install JavaScript Injector and File Transformation from their own catalogs. |
 
-**Browser tests** (`tests/integration/screenshot.mjs`) sign in to the test server in a real browser, wait for the rows, open the collection and the settings page, save the settings, and take the pictures used on this page.
+**Browser tests** (`tests/integration/screenshot.mjs`) sign in to the test server in a real browser and check that:
+
+- the rows come straight after Continue Watching
+- a row with more titles than fit has both arrows at its top right, the arrows move it to the end and back and switch off at each end, and a row that fits has none
+- no row shows a scrollbar
+- all of that still holds in a browser that reports no mouse, where Jellyfin's own rows lose their arrows
+- on a phone the rows have no arrows and can be swiped
+- a row's title opens the collection, and the settings page opens and saves
+
+They also take the pictures used on this page.
 
 Every push runs the unit tests and the server tests on Jellyfin 12.4 and 12.0; a release needs all of them to pass. The browser tests, and one more run on 12.0 next to KefinTweaks, JavaScript Injector and File Transformation, also run on every push and report their result without holding up a release. See `.github/workflows/ci.yml`.
 

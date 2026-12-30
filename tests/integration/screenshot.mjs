@@ -50,7 +50,13 @@ function readHomeScreen() {
     const titleOf = element => (element.querySelector('.sectionTitle')?.textContent || '').trim();
     const at = shown.indexOf(holder);
 
-    const scrollbarShowing = scroller => scroller.offsetHeight - scroller.clientHeight > 0;
+    // A row shows a scrollbar when it scrolls sideways by itself, has more than fits, and doesn't hide the bar.
+    // (The second half matters where the browser only draws scrollbars while they are being used.)
+    const scrollbarShowing = scroller => {
+        const style = getComputedStyle(scroller);
+        return scroller.offsetHeight - scroller.clientHeight > 0
+            || (['auto', 'scroll'].includes(style.overflowX) && style.scrollbarWidth !== 'none' && scroller.scrollWidth > scroller.clientWidth + 1);
+    };
     const otherRows = shown.filter(child => child !== holder);
     return {
         topToBottom: shown.map(child => child === holder ? '[On This Day]' : titleOf(child)).slice(0, 8),
@@ -198,8 +204,9 @@ async function shoot(name, viewport, options = {}) {
                 await page.waitForTimeout(900);
             }
             const atEnd = (await page.evaluate(readHomeScreen)).rows[long];
-            check(name, atEnd.rightOff === true && Math.abs(atEnd.at - before.more) <= 2,
-                `at the far end the right arrow turns off (at ${atEnd.at} of ${before.more})`);
+            // The row's length is read again: it shifts by a few pixels when the page gains or loses its own scrollbar.
+            check(name, atEnd.rightOff === true && atEnd.leftOff === false && Math.abs(atEnd.at - atEnd.more) <= 2,
+                `at the far end the right arrow turns off (at ${atEnd.at} of ${atEnd.more}, right arrow off: ${atEnd.rightOff})`);
             for (let i = 0; i < 12 && !(await page.evaluate(readHomeScreen)).rows[long].leftOff; i++) {
                 await longRow.locator('.emby-scrollbuttons-button[data-direction="left"]').click();
                 await page.waitForTimeout(900);
