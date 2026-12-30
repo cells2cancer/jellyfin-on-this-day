@@ -2,7 +2,7 @@
 // and takes pictures of the home screen.
 // Usage: node screenshot.mjs expected.json.session output-folder
 import fs from 'node:fs';
-import { chromium } from 'playwright';
+import { chromium, devices } from 'playwright';
 
 const session = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const out = process.argv[3];
@@ -12,7 +12,8 @@ fs.mkdirSync(out, { recursive: true });
 
 const log = [];
 const results = [];
-const browser = await chromium.launch();
+// Playwright hides scrollbars unless told not to, and whether a row shows one is part of what is checked here.
+const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
 
 function check(name, condition, message) {
     results.push({ name, ok: !!condition, message });
@@ -58,11 +59,18 @@ function readHomeScreen() {
         rows: Array.from(holder.querySelectorAll('.onThisDayRow')).map(row => {
             const scroller = row.querySelector('.onThisDayScroller, .emby-scroller');
             const arrows = Array.from(row.querySelectorAll('.emby-scrollbuttons-button'));
+            const holderOfArrows = row.querySelector('.onThisDayArrows');
+            const title = row.querySelector('.sectionTitle');
             return {
                 title: titleOf(row),
                 cards: row.querySelectorAll('.card').length,
                 more: scroller.scrollWidth - scroller.clientWidth,
                 arrowsShown: arrows.filter(button => button.getBoundingClientRect().width > 0).length,
+                // Top right of the row, level with the title, the way Jellyfin's own arrows sit.
+                arrowsInPlace: !holderOfArrows || (getComputedStyle(holderOfArrows).position === 'absolute'
+                    && arrows[0].getBoundingClientRect().left > row.getBoundingClientRect().width * 0.75
+                    && Math.abs(arrows[0].getBoundingClientRect().top - title.getBoundingClientRect().top) < 30
+                    && arrows[0].getBoundingClientRect().bottom < scroller.querySelector('.card').getBoundingClientRect().top + 5),
                 leftOff: arrows.length ? arrows[0].disabled : null,
                 rightOff: arrows.length ? arrows[arrows.length - 1].disabled : null,
                 scrollbar: scrollbarShowing(scroller),
@@ -76,7 +84,8 @@ function readHomeScreen() {
 }
 
 async function shoot(name, viewport, options = {}) {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+    // A real phone says so, and Jellyfin switches to its phone layout; a narrow window on a computer does not.
+    const context = await browser.newContext(options.phone ? { ...devices['Pixel 7'] } : { viewport, deviceScaleFactor: 1 });
     if (options.noMouse) {
         await context.addInitScript(pretendThereIsNoMouse);
     }
@@ -156,13 +165,25 @@ async function shoot(name, viewport, options = {}) {
 
         const long = home ? home.rows.findIndex(r => r.more > 20) : -1;
         if (options.phone) {
-            check(name, home && home.rows.every(r => r.arrowsShown === 0), 'on a phone-sized screen the rows have no arrows (they are swiped)');
+            check(name, layout.layoutClasses.includes('layout-mobile'), `Jellyfin is using its phone layout (${layout.layoutClasses})`);
+            check(name, home && home.rows.every(r => r.arrowsShown === 0), 'on a phone the rows have no arrows (they are swiped)');
+            const swiped = await page.evaluate(() => {
+                const scrollers = Array.from(document.querySelectorAll('.onThisDaySection .onThisDayScroller'));
+                const scroller = scrollers.find(s => s.scrollWidth - s.clientWidth > 20);
+                if (!scroller) {
+                    return null;
+                }
+                scroller.scrollLeft = 150;
+                return scroller.scrollLeft;
+            });
+            check(name, swiped === 150, `on a phone a row with more titles than fit can be moved sideways (moved to ${swiped})`);
         } else if (long === -1) {
             check(name, false, 'a row long enough to need arrows was expected');
         } else {
             const before = home.rows[long];
             check(name, before.arrowsShown === 2 && before.leftOff === true && before.rightOff === false,
                 `"${before.title}" has both arrows, with the left one off at the start (${JSON.stringify(before)})`);
+            check(name, before.arrowsInPlace === true, 'the arrows sit at the top right of the row, level with its title');
             check(name, home.rows.filter(r => r.more <= 20).every(r => r.arrowsShown === 0), 'rows that fit on screen have no arrows');
 
             const longRow = page.locator('.onThisDaySection .onThisDayRow').nth(long);

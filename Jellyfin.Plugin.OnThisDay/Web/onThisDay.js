@@ -44,6 +44,11 @@
             + '.onThisDayRow{position:relative}'
             + '.onThisDayScroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}'
             + '.onThisDayScroller::-webkit-scrollbar{display:none;width:0;height:0}'
+            // The arrows sit at the top right of the row, level with its title. Jellyfin only loads its own styles
+            // for arrows once one of its rows shows some, which may be never, so ours bring the same ones along.
+            + '.onThisDayArrows{position:absolute;top:0;right:0;z-index:1;display:flex;align-items:center;justify-content:center;min-width:104px;min-height:24px;padding-top:.85em}'
+            + '[dir="rtl"] .onThisDayArrows{right:auto;left:0}'
+            + '.onThisDayArrows>button>.material-icons{min-width:24px;min-height:24px;display:block}'
             + '.onThisDayItems>.card>.cardBox{margin-left:0;margin-right:1.2em}'
             + '[dir="rtl"] .onThisDayItems>.card>.cardBox{margin-right:0;margin-left:1.2em}'
             + '.onThisDayContain{background-size:contain!important;background-repeat:no-repeat;background-position:center;background-color:#000}';
